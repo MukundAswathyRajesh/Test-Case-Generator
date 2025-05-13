@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Subscription } from 'rxjs/internal/Subscription';
 import { ScenarioService } from 'src/app/core/scenario.service';
 
 @Component({
@@ -11,9 +12,14 @@ export class ScenarioInputComponent {
   context: string = '';
   inputText: string="";
   isGenerating: boolean = false;
+  private progressSubscrption!: Subscription;
 
   constructor(private scenarioService: ScenarioService) {}
-
+  ngOnInit(): void {
+    // Subscribe to the text observable.
+     this.progressSubscrption = this.scenarioService.progress$.subscribe((progress) => {
+      this.isGenerating=progress;});
+  }
   async onSubmit(): Promise<void> {
     if (this.validateInput()) {
       this.updateModel();
@@ -21,12 +27,16 @@ export class ScenarioInputComponent {
       let input=this.inputText;
       let context=this.context;
       await this.scenarioService.requestScenarioGeneration('initial',input, context);
-      
-      this.isGenerating = false;
+      this.inputText = '';
     } else {
       //Inform the user that the input is invalid.
   }
 }
+onAbort(): void {
+this.scenarioService.abortGeneration();
+this.isGenerating = false;
+}
+
 
   validateInput(): boolean {
     // TODO: Validate that the Acceptance Criteria is provided and that the optional context is valid.

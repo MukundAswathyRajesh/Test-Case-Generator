@@ -1,0 +1,28 @@
+version: 1
+formatters:
+  default:
+    format: "%(asctime)s - %(levelname)s - %(name)s - %(message)s"
+handlers:
+  file:
+    class: logging.FileHandler
+    filename: uvicorn.log
+    formatter: default
+  console:
+    class: logging.StreamHandler
+    formatter: default
+loggers:
+  uvicorn:
+    level: INFO
+    handlers: [file, console]
+    propagate: no
+  uvicorn.error:
+    level: ERROR
+    handlers: [file, console]
+    propagate: no
+  uvicorn.access:
+    level: INFO
+    handlers: [file, console]
+    propagate: no
+root:
+  level: INFO
+  handlers: [file, console]

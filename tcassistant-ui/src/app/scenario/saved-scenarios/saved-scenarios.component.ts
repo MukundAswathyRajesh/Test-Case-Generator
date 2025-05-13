@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ScenarioService } from 'src/app/core/scenario.service';
 import { StorageService } from 'src/app/core/storage.service';
 
 @Component({
@@ -8,11 +9,41 @@ import { StorageService } from 'src/app/core/storage.service';
 })
 export class SavedScenariosComponent {
   // savedScenarios: Scenario[] = [];
+  areas=["Policies-App","Policies-Compliance","Policies-Enrollment","Others"];
+  families=["Android","Apple","Windows","macOS","Linux","ChromeOS"];
+  tcTypes = [
+    {
+      icon: 'fas fa-wrench',
+      name: 'Functionality Test Case',
+      description: 'Normal functionality test case'
+    },
+    {
+      icon: 'fas fa-paint-brush',
+      name: 'UI Test Case',
+      description: 'MobiControl WebConsole UI test cases.'
+    },
+    {
+      icon: 'fas fa-code',
+      name: 'API Test Case',
+      description: 'Test cases for API endpoints.'
+    }
+  ];
+  selectedType: string = 'Functionality Test Case';
 
-  constructor(private storageService: StorageService) {}
+  constructor(private scenarioService: ScenarioService) { }
 
   ngOnInit(): void {
-    this.getSavedScenarios();
+    // this.getSavedScenarios();
+  }
+  selectType(type:string): void {
+    this.selectedType = type;
+    this.scenarioService.type = type;
+  }
+  setArea(event:Event): void {
+    this.scenarioService.area = (event.target as HTMLSelectElement).value;;
+  }
+  setFamily(event:Event): void {
+    this.scenarioService.family = (event.target as HTMLSelectElement).value;
   }
 
   getSavedScenarios(): void {

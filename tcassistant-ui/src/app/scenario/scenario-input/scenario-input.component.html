@@ -16,7 +16,38 @@
         </select>
     </div>
 </div> -->
-<div class="query-container">
-    <textarea class="query-input" [(ngModel)]="inputText"></textarea>
-    <button (click)="onSubmit()" [disabled]="isGenerating">GENERATE</button>
+<div id="loading-indicator" class="loading-indicator" *ngIf="isGenerating">
+    <div class="loading-content">
+      <div class="loading-icon">
+        <i class="fas fa-robot"></i>
+      </div>
+      <div class="loader-dots">
+        <div class="loader-dot"></div>
+        <div class="loader-dot"></div>
+        <div class="loader-dot"></div>
+        <span class="loader-text">Processing your request...</span>
+      </div>
+    </div>
+  </div>
+<div class="query-input-container">
+    <textarea id="user-input" [(ngModel)]="inputText" class="query-textarea" rows="2"
+        placeholder="Type your request here..."></textarea>
+    <div class="inline-buttons">
+        <button class="inline-icon-button">
+            <i class="fas fa-pen-to-square"></i>
+        </button>
+
+    </div>
+    <button id="action-button" (click)="isGenerating ? onAbort() : onSubmit()" class="action-button" [ngClass]="isGenerating ?'cancel-button': 'send-button'">
+        <i class="fas" [ngClass]="isGenerating ? 'fa-circle-stop' : 'fa-paper-plane'"></i>
+    </button>
 </div>
+
+<!-- <div class="query-container"> -->
+<!-- <textarea class="query-input" [(ngModel)]="inputText"></textarea> -->
+<!--     
+    <div class="button-column">
+       <button (click)="onSubmit()" [disabled]="isGenerating">GENERATE</button>
+        <button *ngIf="isGenerating" (click)="onAbort()">STOP GENERATING</button>
+    </div>
+</div> -->

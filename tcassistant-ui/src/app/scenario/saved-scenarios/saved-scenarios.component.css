@@ -1,0 +1,115 @@
+
+.sidebar {
+    padding: 20px;
+    height: 100%;
+    width: 100%;
+  }
+  
+  .card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 24px;
+    height:100%;
+  }
+  
+  .agent-list{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .card h2 {
+    color: #4a4a4a;
+  }
+  
+  .tcType-list {
+    display: flex;
+    flex-direction: column;
+    height:100%;
+    gap: 16px;
+  }
+  
+  
+  .tcType-card {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border: 1px solid #e2e2e2;
+    border-radius: 12px;
+    padding: 16px;
+    transition: border-color 0.3s;
+    cursor: pointer;
+  }
+  .tcType-card.selected {
+    display: flex;
+    align-items: center;
+    background-color: rgb(233, 235, 246);
+    border: 1px solid #4f46e5;
+    border-radius: 12px;
+    padding: 16px;
+    transition: border-color 0.3s;
+    cursor: pointer;
+  }
+  
+  
+  .tcType-card:hover {
+    border-color: #4f46e5;
+  }
+  
+  .tcType-icon {
+    background-color: #e0e7ff;
+    padding: 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .tcType-icon i {
+    color: #4f46e5;
+  }
+  
+  .tcType-info {
+    margin-left: 12px;
+  }
+  
+  .tcType-info h3 {
+    font-size: 18px;
+    font-weight: 500;
+  }
+  
+  .tcType-info p {
+    font-size: 14px;
+    color: #6b7280;
+  }
+
+  
+  .dropdown {
+    margin-top: 24px;
+  }
+
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #4a4a4a;
+    margin-bottom: 6px;
+  }
+
+  select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  select:focus {
+    border-color: #6366f1;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.4);
+  }

@@ -1,34 +1,104 @@
-body {
-    display: flex;
-    flex-direction: column;
-    margin: 0;
+
+main{
+  height:100%;
+}
+header {
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 1.5rem;
+}
+
+
+.main-container{
+  
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.version-badge {
+  background-color: #E0E7FF;
+  color: #3730A3;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.header-buttons button {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background-color 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.header-buttons button:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+
+
+.main-column {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  flex:1;
+}
+
+@media (min-width: 1024px) {
+  .main-column {
+    grid-template-columns: repeat(3, 1fr); 
   }
-  header {
-    background-color: #0099db;
-    color: white;
-    text-align: start;
-  }
-  .container {
-    display: flex;
-    flex: 1;
-  }
-  .left-panel {
-    width: 20%;
-    background-color: #f4f4f4;
-    padding: 1rem;
-    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
-  }
-  .main-content {
-    flex: 1;
-    padding: 1rem;
-  }
-  .logo{
-    font-weight: bold;
-    margin-left: 1rem;
-    color: white;
-    display: inline-block;
-  }
-  /* h2{
-    display: inline-block;
-    align-self: center;
-  } */
+} 
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card {
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+}
+
+.card h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #4a4a4a;
+}
+
+.main-content {
+  padding: 1rem; 
+  grid-column: span 2; 
+} 
+app-saved-scenarios {
+  height:100%
+}

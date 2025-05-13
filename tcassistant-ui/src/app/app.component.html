@@ -1,8 +1,35 @@
 <header>
-  <!-- <div > -->
-  <h2 class="logo">SOTIQA.COM</h2>
-<!-- </div> -->
+    <div class="header-content">
+      <div class="header-title">
+        <i class="fas fa-robot text-3xl"></i>
+        <h1 class="text-2xl font-bold">SOTIQA.COM</h1>
+        <span class="version-badge">v0.2-dev</span>
+      </div>
+      <div class="header-buttons">
+        <button>
+          <i class="fas fa-cog"></i>
+          <span>Settings</span>
+        </button>
+        <button>
+          <i class="fas fa-question-circle"></i>
+          <span>Help</span>
+        </button>
+      </div>
+    </div>
 </header>
+
+<main class="main-container">
+  <div class="main-column">
+    <!-- Left Sidebar - Agent Selection -->
+    <div class="sidebar">
+   <app-saved-scenarios></app-saved-scenarios>
+   </div>
+    <div class="main-content">
+      <app-scenario-details></app-scenario-details>
+    </div>
+  </div>
+</main>
+<!-- 
 <div class="container">
   <div class="left-panel">
     <app-saved-scenarios></app-saved-scenarios>
@@ -10,4 +37,4 @@
   <div class="main-content">
     <app-scenario-details></app-scenario-details>
   </div>
-</div>
+</div> -->

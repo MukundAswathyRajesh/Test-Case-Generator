@@ -1,16 +1,25 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, of, tap } from 'rxjs';
 import { LlmService } from './llm.service'; // Adjust the path as necessary
-import { ScenarioOutputComponent } from '../scenario/scenario-output/scenario-output.component';
+import { ChatMessage } from '../models/chatmessage-model';
+import { MessageType } from '../models/messagetype-enum';
+// import { ScenarioOutputComponent } from '../scenario/scenario-output/scenario-output.component';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ScenarioService {
   constructor(private llmService: LlmService) {}
-  private output = new BehaviorSubject<string>("");
-  isGenerating=false;
-  text$ = this.output.asObservable();
+  private messageObs = new BehaviorSubject<string>("");
+  text$= this.messageObs.asObservable();
+  private progressObs = new BehaviorSubject<boolean>(false);
+  progress$= this.progressObs.asObservable();
+
+  messages:ChatMessage[]=[];
+
+  family:string="";
+  area:string="";
+  type:string="";
   processInput(ac: string, context?: string): any {
     // TODO: Preprocess and validate the provided Acceptance Criteria and optional context.
     // Return an InputData object.
@@ -24,18 +33,33 @@ async requestScenarioGeneration(
 ) {
   switch (mode) {
     case 'initial':
-      this.output.next("");
+      this.messageObs.next("");
       try {
-        const scenarioStream = this.llmService.generateScenarios(ac, context);
-        await scenarioStream.forEach((chunk: any) => {
+        this.messages.push(new ChatMessage(ac,MessageType.UserMessage));        
+        this.progressObs.next(true);
+        const scenarioStream = this.llmService.generateScenarios(ac, this.family, this.area, this.type);
+        await scenarioStream.subscribe({next:(chunk: any) => {
           console.log(chunk);
           // Append each chunk as it arrives.
-          this.output.next(this.output.value + chunk);
-        });
-        console.log('Streaming complete.');
-      } catch (error) {
+          this.messageObs.next(this.messageObs.value + chunk);
+        },
+      complete:() => {
+        this.messages.push(new ChatMessage(this.messageObs.getValue(),MessageType.ScenarioList));
+        this.progressObs.next(false);
+      } ,
+      error:() => {
+        if (this.messages.length > 0) {
+          this.messages.push(new ChatMessage(this.messageObs.getValue(),MessageType.ScenarioList));
+        }
+        else
+          this.messages.push(new ChatMessage('Could not connect to Chatbot. Please try again later.',MessageType.Error));
+        this.progressObs.next(false);
+      } });
+    }
+      catch (error) {
         console.error('Error streaming from Ollama API:', error);
       }
+      console.log('Scenario generation completed.');
       break;
     case 'regenerate':
       await this.llmService.regenerateScenarios(ac, context);
@@ -49,40 +73,10 @@ async requestScenarioGeneration(
 }
 
   
-//  requestScenarioGeneration(
-//   mode: 'initial' | 'regenerate' | 'more',
-//   ac: string,
-//   context?: string
-// ) {
-//   switch (mode) {
-//     // case 'initial':
-//     // return this.llmService.generateScenarios(ac, context);
-//     case 'initial':
-//       this.output.next("");
-//       this.llmService.generateScenarios(ac, context).subscribe({
-//         next: (chunk) => {
-//           console.log(chunk);
-//           // Append each chunk as it arrives.
-//           this.output.next(this.output.value+ chunk);
-//         },
-//         error: (error) => {
-//           console.error('Error streaming from Ollama API:', error);
-//         },
-//         complete: () => {
-//           console.log('Streaming complete.');
-//         }
-//       });
-//       break;
-//   case 'regenerate':
-//      this.llmService.regenerateScenarios(ac, context);
-//      break;
-//   case 'more':
-//      this.llmService.generateMoreScenarios(ac, context);
-//      break;
-//   default:
-//      break;
-//   }
-// }
+  abortGeneration(): void {
+    this.progressObs.next(false);
+    this.llmService.abortGeneration();
+  }
 
   mergeScenarios(existingScenarios: any[], additionalScenarios: any[]): any[] {
     // TODO: Merge new scenarios with existing ones, removing duplicates if necessary.
@@ -92,5 +86,11 @@ async requestScenarioGeneration(
   getScenarioById(scenarioId: string): any {
     // TODO: Retrieve a scenario by its unique identifier from a local cache or backend.
     return {};
+  }
+  setFamily(family: string): void {
+    this.family = family;
+  }
+  setArea(area: string): void {
+    this.area = area;
   }
 }

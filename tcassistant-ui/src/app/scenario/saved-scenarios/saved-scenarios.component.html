@@ -1,1 +1,56 @@
-<p>Saved Test Cases will appear here.</p>
+<div class="sidebar">
+    <div class="card">
+        
+        <h2 class="text-xl font-semibold mb-4 text-gray-800">Test Case Types</h2>
+      <div class="agent-list">
+        <!-- Planner Agent -->
+        
+<div *ngFor="let tcType of tcTypes" class="tcType-card" 
+             (click)="selectType(tcType.name)" [class.selected]="selectedType === tcType.name">
+     <div class="tcType-icon">
+     <i class="{{ tcType.icon }}"></i>
+     </div>
+     <div class="tcType-info">
+     <h3>{{ tcType.name }}</h3>
+     <p>{{ tcType.description }}</p>
+     </div>
+     </div>
+    
+     <div class="dropdown">
+      <label for="Area">Area</label>
+      <select id="area" (change)="setArea($event)">
+        <option *ngFor="let area of areas" value="area">{{area}}</option>
+      </select>
+    </div>
+    <div class="dropdown">
+      <label for="family">Family</label>
+      <select id="family"  (change)="setFamily($event)">
+        <option *ngFor="let family of families" value="family">{{family}}</option>
+      </select>
+    </div>
+      </div>
+      <!-- <div class="card">
+        <div class="agent-card planner-agent">
+          <h2>Quick Actions</h2>
+          <div class="quick-actions">
+            <button class="action-btn plan-trip">
+              <i class="fas fa-plane"></i>
+              <span>Plan Trip</span>
+            </button>
+            <button class="action-btn research">
+              <i class="fas fa-book"></i>
+              <span>Research</span>
+            </button>
+            <button class="action-btn create-video">
+              <i class="fas fa-video"></i>
+              <span>Create Video</span>
+            </button>
+            <button class="action-btn analyze-data">
+              <i class="fas fa-file-csv"></i>
+              <span>Analyze Data</span>
+            </button>
+          </div>
+        </div>
+      </div> -->
+    </div>
+  </div>

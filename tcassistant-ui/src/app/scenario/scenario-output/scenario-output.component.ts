@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { Subscription } from 'rxjs/internal/Subscription';
 import { MarkdownService } from 'ngx-markdown';
 import { ScenarioService } from 'src/app/core/scenario.service';
+import { ChatMessage } from 'src/app/models/chatmessage-model';
+import { MessageType } from 'src/app/models/messagetype-enum';
 
 @Component({
   selector: 'app-scenario-output',
@@ -9,29 +11,48 @@ import { ScenarioService } from 'src/app/core/scenario.service';
   styleUrls: ['./scenario-output.component.css']
 })
 export class ScenarioOutputComponent {
-// scenarios: Scenario[] = [];
-  private subscription!: Subscription;
+  MessageType = MessageType; 
+  private chatSubscription!: Subscription;
+  private progressSubscrption!: Subscription;
   isLoading: boolean = false;
+  messages: ChatMessage[]=[];
   htmlText: string = "";
 constructor(private scenarioService: ScenarioService,private markdownService: MarkdownService) {}
 ngOnInit(): void {
   // Subscribe to the text observable.
-  this.subscription = this.scenarioService.text$.subscribe(updatedText => {  
+  this.chatSubscription = this.scenarioService.text$.subscribe(updatedText => {  
     let parsedText=this.markdownService.parse(updatedText);
     if(typeof parsedText=="string")
       this.htmlText = parsedText
     else
       parsedText.then(value=>this.htmlText=value);
+
   }
    );
+   this.progressSubscrption = this.scenarioService.progress$.subscribe((progress) => {
+    this.messages=this.scenarioService.messages;
+    this.setLoadingState(progress);});
 }
 
 ngOnDestroy(): void {
   // Unsubscribe to prevent memory leaks.
-  if (this.subscription) {
-    this.subscription.unsubscribe();
+  if (this.chatSubscription) {
+    this.chatSubscription.unsubscribe();
+  } 
+  if (this.progressSubscrption) {
+    this.progressSubscrption.unsubscribe();
   }
 }
+getHtmlText(inp:string): string|Promise<string> {
+  let htmlText = this.markdownService.parse(inp);
+  let parsedText=this.markdownService.parse(inp);
+    if(typeof parsedText=="string")
+      htmlText = parsedText
+    else
+      parsedText.then(value=>this.htmlText=value);
+  return htmlText;
+}
+
 displayScenarios(scenarios: any[]): void {
   // TODO: Render a list of scenario cards or items in the view.
 }

@@ -1,4 +1,32 @@
-
 <!-- <p>{{text}}</p> -->
+<div id="chat-messages" class="chat-messages">
+    <div class="chat-message bot">
+        <div class="avatar bot-avatar">
+            <i class="fas fa-robot"></i>
+        </div>
+        <div class="message-content bot-content">
+            <p class="message-text">
+                Hello! I'm MC Test case Assistance. Please provide your Acceptance criteria to generate test scenarios.
+            </p>
+        </div>
+    </div>
 
-<div [innerHTML]="htmlText" class="output"> </div>
+    <div *ngFor="let message of messages" class="chat-message">
+        <div class="avatar" [ngClass]="message.type === MessageType.UserMessage ? 'user-avatar' : 'bot-avatar'">
+            <i class="fas" [ngClass]= "message.type === MessageType.UserMessage ? 'fa-user' : 'fa-robot'"></i>
+        </div>
+        <div class="message-content" [ngClass]= "message.type === MessageType.UserMessage ? 'user-content' :message.type === MessageType.Error ? 'bot-error-content' :  'bot-content'">
+            <p class="message-text" [innerHtml]="getHtmlText(message.content)"></p>
+        </div>
+    </div>
+    <div class="chat-message bot" *ngIf="isLoading">
+        <div class="avatar bot-avatar">
+            <i class="fas fa-robot"></i>
+        </div>
+        <div class="message-content bot-content">
+            <p class="message-text" [innerHtml]="htmlText"></p>
+        </div>
+    </div>
+</div>
+
+<!-- <div [innerHTML]="htmlText" class="output"> </div> -->
