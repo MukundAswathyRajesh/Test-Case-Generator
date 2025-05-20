@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component,AfterViewChecked, ElementRef, ViewChild } from '@angular/core';
 import { Subscription } from 'rxjs/internal/Subscription';
 import { MarkdownService } from 'ngx-markdown';
 import { ScenarioService } from 'src/app/core/scenario.service';
@@ -17,6 +17,7 @@ export class ScenarioOutputComponent {
   isLoading: boolean = false;
   messages: ChatMessage[]=[];
   htmlText: string = "";
+  @ViewChild('scrollBottom') private scrollBottom!: ElementRef;
 constructor(private scenarioService: ScenarioService,private markdownService: MarkdownService) {}
 ngOnInit(): void {
   // Subscribe to the text observable.
@@ -32,6 +33,8 @@ ngOnInit(): void {
    this.progressSubscrption = this.scenarioService.progress$.subscribe((progress) => {
     this.messages=this.scenarioService.messages;
     this.setLoadingState(progress);});
+    
+    this.scrollToBottom();
 }
 
 ngOnDestroy(): void {
@@ -43,6 +46,16 @@ ngOnDestroy(): void {
     this.progressSubscrption.unsubscribe();
   }
 }
+
+ngAfterViewChecked() {        
+  this.scrollToBottom();        
+ } 
+
+ scrollToBottom(): void {
+     try {
+         this.scrollBottom.nativeElement.scrollTop = this.scrollBottom.nativeElement.scrollHeight;
+     } catch(err) { }
+ }
 getHtmlText(inp:string): string|Promise<string> {
   let htmlText = this.markdownService.parse(inp);
   let parsedText=this.markdownService.parse(inp);

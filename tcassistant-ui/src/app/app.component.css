@@ -1,6 +1,7 @@
 
 main{
   height:100%;
+  overflow: hidden;
 }
 header {
   background: linear-gradient(135deg, #6e8efb, #a777e3);
@@ -17,7 +18,6 @@ header {
 
 
 .main-container{
-  
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -65,8 +65,9 @@ header {
 .main-column {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px;
+  gap: 12px;
   flex:1;
+  height: 100%;
 }
 
 @media (min-width: 1024px) {
@@ -81,23 +82,10 @@ header {
   gap: 24px;
 }
 
-.card {
-  background-color: white;
-  border-radius: 16px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  padding: 24px;
-}
-
-.card h2 {
-  font-size: 24px;
-  font-weight: 600;
-  margin-bottom: 16px;
-  color: #4a4a4a;
-}
-
 .main-content {
   padding: 1rem; 
   grid-column: span 2; 
+  height: 100%;
 } 
 app-saved-scenarios {
   height:100%

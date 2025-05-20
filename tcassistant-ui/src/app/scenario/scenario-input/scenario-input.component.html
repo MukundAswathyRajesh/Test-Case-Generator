@@ -16,6 +16,7 @@
         </select>
     </div>
 </div> -->
+<div class="input-container"> 
 <div id="loading-indicator" class="loading-indicator" *ngIf="isGenerating">
     <div class="loading-content">
       <div class="loading-icon">
@@ -42,7 +43,7 @@
         <i class="fas" [ngClass]="isGenerating ? 'fa-circle-stop' : 'fa-paper-plane'"></i>
     </button>
 </div>
-
+</div>
 <!-- <div class="query-container"> -->
 <!-- <textarea class="query-input" [(ngModel)]="inputText"></textarea> -->
 <!--     

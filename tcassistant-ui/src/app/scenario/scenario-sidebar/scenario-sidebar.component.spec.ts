@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SavedScenariosComponent } from './saved-scenarios.component';
+import { SavedScenariosComponent } from './scenario-sidebar.component';
 
 describe('SavedScenariosComponent', () => {
   let component: SavedScenariosComponent;

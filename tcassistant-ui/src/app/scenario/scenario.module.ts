@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { ScenarioRoutingModule } from './scenario-routing.module';
 import { ScenarioInputComponent } from './scenario-input/scenario-input.component';
 import { ScenarioOutputComponent } from './scenario-output/scenario-output.component';
-import { SavedScenariosComponent } from './saved-scenarios/saved-scenarios.component';
+import { ScenarioSidebarComponent } from './scenario-sidebar/scenario-sidebar.component';
 import { ScenarioDetailsComponent } from './scenario-details/scenario-details.component';
 import { HttpClientModule } from '@angular/common/http';
 import { MarkdownModule } from 'ngx-markdown';
@@ -15,7 +15,7 @@ import { MarkdownModule } from 'ngx-markdown';
   declarations: [
     ScenarioInputComponent,
     ScenarioOutputComponent,
-    SavedScenariosComponent,
+    ScenarioSidebarComponent,
     ScenarioDetailsComponent
   ],
   imports: [
@@ -26,7 +26,7 @@ import { MarkdownModule } from 'ngx-markdown';
     MarkdownModule.forRoot()
   ],
   exports:[
-    SavedScenariosComponent,
+    ScenarioSidebarComponent,
     ScenarioDetailsComponent
   ]
 })

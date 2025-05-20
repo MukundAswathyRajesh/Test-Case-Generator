@@ -1,18 +1,33 @@
+.chat-container {
+  flex: 9; /* Take all available space */
+  overflow-y: auto; 
+    min-height: 0;
+    gap: 1rem;
+    /* overflow-y: scroll; */
+  }
+  
+  .chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #111827; /* text-gray-900 */
+  }
+
 .chat-messages {
     /* height: 24.5rem; equivalent to h-98 */
-    overflow-y: scroll;
     /* padding: 1.5rem; */
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    height:61vh /* ✅ Prevents flex child from overflowing */
-  
+    gap: 1rem;  
   }
   
   .chat-message {
     display: flex;
     align-items: flex-start;
     gap: 0.75rem;
+    font-size: 0.9rem;
   }
   
   .avatar {

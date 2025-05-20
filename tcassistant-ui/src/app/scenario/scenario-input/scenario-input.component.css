@@ -1,4 +1,6 @@
-
+.input-container{
+  flex: 1; /* Take all available space */ 
+}
 .loading-indicator {
     border-top: 1px solid #e5e7eb; /* gray-200 */
     background-color: #eef2ff; /* indigo-50 */

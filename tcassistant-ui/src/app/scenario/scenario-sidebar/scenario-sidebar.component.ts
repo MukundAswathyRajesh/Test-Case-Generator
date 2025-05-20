@@ -3,11 +3,11 @@ import { ScenarioService } from 'src/app/core/scenario.service';
 import { StorageService } from 'src/app/core/storage.service';
 
 @Component({
-  selector: 'app-saved-scenarios',
-  templateUrl: './saved-scenarios.component.html',
-  styleUrls: ['./saved-scenarios.component.css']
+  selector: 'app-scenario-sidebar',
+  templateUrl: './scenario-sidebar.component.html',
+  styleUrls: ['./scenario-sidebar.component.css']
 })
-export class SavedScenariosComponent {
+export class ScenarioSidebarComponent {
   // savedScenarios: Scenario[] = [];
   areas=["Policies-App","Policies-Compliance","Policies-Enrollment","Others"];
   families=["Android","Apple","Windows","macOS","Linux","ChromeOS"];
