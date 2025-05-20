@@ -1,0 +1,3 @@
+*.log
+/tcassistant-api/*.log
+/tcassistant-api/**/*.log
