@@ -1,5 +1,4 @@
 import sqlite3
-import uuid
 
 class SQLConnection:
     dbname= 'RAGchunkstore.db'
@@ -12,6 +11,7 @@ class SQLConnection:
             cursor = connection.cursor()
             cursor.execute(f'CREATE TABLE IF NOT EXISTS {self.tablename}({self.contentColumn} TEXT)')
             connection.commit()
+
     def addText(self,text):        
         text=self.removeQuotes(text)
         with sqlite3.connect(self.dbname) as connection:
@@ -20,6 +20,7 @@ class SQLConnection:
             connection.commit()
             return cursor.lastrowid
         return -1
+    
     def getText(self,id):        
         with sqlite3.connect(self.dbname) as connection:
             cursor = connection.cursor()

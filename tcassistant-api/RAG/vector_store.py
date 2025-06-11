@@ -7,16 +7,12 @@ from langchain_ollama import OllamaEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
 from langchain_community.docstore.in_memory import InMemoryDocstore
-from  langchain_ollama import ChatOllama, OllamaLLM
-# from langchain.chains import create_retrieval_chain
-from langchain.chains.combine_documents import create_stuff_documents_chain
-from langchain_core.prompts import ChatPromptTemplate
-# from langchain.chains import create_history_aware_retriever, create_retrieval_chain
-from langchain.chains.combine_documents import create_stuff_documents_chain
+from  langchain_ollama import OllamaLLM
 import re
 
 from .sql_connection import SQLConnection
 
+#Currently only 2025.1.0 Help page is set as the knowledge base.
 rootPathList="https://www.soti.net/mc/help/v2025.1/en".split("/")
 
 class VectorStoreConnection:
@@ -61,8 +57,8 @@ class VectorStoreConnection:
     def load_vstore(self):
         embeddings = OllamaEmbeddings(model="nomic-embed-text") 
         self.vectorstore = FAISS.load_local(
-    self.persist_directory, embeddings, allow_dangerous_deserialization=True
-)
+            self.persist_directory, embeddings, allow_dangerous_deserialization=True
+            )
         
     def getVStore(self):
         if os.path.isdir(self.persist_directory):
