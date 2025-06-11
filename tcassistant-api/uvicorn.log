@@ -14,3 +14,469 @@
 2025-05-13 03:32:39,183 - INFO - faiss.loader - Successfully loaded faiss.
 2025-05-13 03:32:39,202 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
 2025-05-13 03:32:53,059 - INFO - uvicorn.access - 10.40.100.92:55947 - "GET / HTTP/1.1" 200
+2025-05-20 06:48:07,710 - INFO - faiss.loader - Loading faiss.
+2025-05-20 06:48:08,035 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 06:48:08,049 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-20 07:00:22,774 - INFO - faiss.loader - Loading faiss.
+2025-05-20 07:00:22,808 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 07:00:22,816 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-20 07:01:17,894 - INFO - faiss.loader - Loading faiss.
+2025-05-20 07:01:17,924 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 07:01:17,932 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-20 07:01:20,190 - ERROR - uvicorn.error - Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 123, in run
+    raise KeyboardInterrupt()
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 699, in lifespan
+    await receive()
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\lifespan\on.py", line 137, in receive
+    return await self.receive_queue.get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\queues.py", line 186, in get
+    await getter
+asyncio.exceptions.CancelledError
+
+2025-05-20 07:01:22,810 - INFO - faiss.loader - Loading faiss.
+2025-05-20 07:01:22,845 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 07:01:22,854 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-20 07:02:15,586 - INFO - faiss.loader - Loading faiss.
+2025-05-20 07:02:15,616 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 07:02:15,624 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-20 07:02:37,764 - INFO - uvicorn.access - 10.40.100.48:62783:0 - "OPTIONS /generate HTTP/1.1" 200
+2025-05-20 07:02:40,128 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-20 07:02:40,190 - INFO - uvicorn.access - 10.40.100.48:62783:0 - "POST /generate HTTP/1.1" 200
+2025-05-20 07:04:00,742 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-05-20 07:06:51,193 - INFO - faiss.loader - Loading faiss.
+2025-05-20 07:06:51,225 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 07:06:51,233 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-20 07:09:50,975 - INFO - faiss.loader - Loading faiss.
+2025-05-20 07:09:51,008 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 07:09:51,018 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-20 07:10:14,887 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-20 07:10:14,903 - INFO - uvicorn.access - 10.40.100.48:62783:0 - "POST /generate HTTP/1.1" 200
+2025-05-20 07:11:15,919 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-05-20 07:25:53,492 - INFO - faiss.loader - Loading faiss.
+2025-05-20 07:25:53,574 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 07:25:53,588 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-20 07:26:47,470 - INFO - faiss.loader - Loading faiss.
+2025-05-20 07:26:47,503 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 07:26:47,512 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-20 07:27:08,298 - INFO - uvicorn.access - 10.40.100.48:64047:0 - "OPTIONS /generate HTTP/1.1" 200
+2025-05-20 07:27:09,090 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-20 07:27:09,113 - INFO - uvicorn.access - 10.40.100.48:64047:0 - "POST /generate HTTP/1.1" 200
+2025-05-20 07:28:33,429 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-05-20 07:44:21,491 - INFO - faiss.loader - Loading faiss.
+2025-05-20 07:44:21,523 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 07:44:21,531 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-20 07:45:32,263 - INFO - uvicorn.access - 10.40.100.48:65495:0 - "OPTIONS /generate HTTP/1.1" 200
+2025-05-20 07:45:33,280 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-20 07:45:33,296 - INFO - uvicorn.access - 10.40.100.48:65495:0 - "POST /generate HTTP/1.1" 200
+2025-05-20 07:46:34,913 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-05-20 07:53:11,357 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-20 07:53:11,363 - INFO - uvicorn.access - 10.40.100.48:65495:0 - "POST /generate HTTP/1.1" 200
+2025-05-20 07:54:02,867 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-05-20 07:56:07,871 - INFO - faiss.loader - Loading faiss.
+2025-05-20 07:56:07,902 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 07:56:07,910 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-20 07:56:20,545 - INFO - uvicorn.access - 10.40.100.48:50516:0 - "OPTIONS /generate HTTP/1.1" 200
+2025-05-20 07:56:20,557 - INFO - uvicorn.access - 10.40.100.48:50516:0 - "POST /generate HTTP/1.1" 200
+2025-05-20 07:57:05,246 - INFO - faiss.loader - Loading faiss.
+2025-05-20 07:57:05,277 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 07:57:05,285 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-20 07:57:17,538 - INFO - faiss.loader - Loading faiss.
+2025-05-20 07:57:17,571 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 07:57:17,580 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-20 07:57:25,517 - INFO - uvicorn.access - 10.40.100.48:50516:0 - "POST /generate HTTP/1.1" 200
+2025-05-20 07:58:09,069 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-20 07:58:09,078 - INFO - uvicorn.access - 10.40.100.48:50516:0 - "POST /generate HTTP/1.1" 200
+2025-05-20 07:58:20,443 - INFO - faiss.loader - Loading faiss.
+2025-05-20 07:58:20,478 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 07:58:20,487 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-20 07:58:25,621 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-20 07:58:25,637 - INFO - uvicorn.access - 10.40.100.48:50516:0 - "POST /generate HTTP/1.1" 200
+2025-05-20 08:00:51,579 - INFO - faiss.loader - Loading faiss.
+2025-05-20 08:00:51,616 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 08:00:51,626 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-20 08:01:00,743 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-20 08:01:00,759 - INFO - uvicorn.access - 10.40.100.48:50516:0 - "POST /generate HTTP/1.1" 200
+2025-05-20 08:01:26,284 - INFO - faiss.loader - Loading faiss.
+2025-05-20 08:01:26,318 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 08:01:26,327 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-20 08:01:50,212 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-20 08:01:50,234 - INFO - uvicorn.access - 10.40.100.48:50516:0 - "POST /generate HTTP/1.1" 200
+2025-05-20 13:48:43,220 - INFO - faiss.loader - Loading faiss.
+2025-05-20 13:48:43,253 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 13:48:43,261 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-20 13:49:21,524 - INFO - uvicorn.access - 10.40.12.38:63665:0 - "OPTIONS /generate HTTP/1.1" 200
+2025-05-20 13:49:22,642 - INFO - uvicorn.access - 10.40.12.38:63665:0 - "POST /generate HTTP/1.1" 200
+2025-05-20 13:50:34,986 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-20 13:50:34,998 - INFO - uvicorn.access - 10.40.12.38:63665:0 - "POST /generate HTTP/1.1" 200
+2025-05-20 13:50:53,317 - INFO - faiss.loader - Loading faiss.
+2025-05-20 13:50:53,352 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 13:50:53,361 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-20 13:51:28,438 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-20 13:51:28,461 - INFO - uvicorn.access - 10.40.12.38:63665:0 - "POST /generate HTTP/1.1" 200
+2025-05-20 13:52:31,795 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-05-20 13:57:25,811 - INFO - faiss.loader - Loading faiss.
+2025-05-20 13:57:25,846 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 13:57:25,855 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-20 13:57:48,248 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-20 13:57:48,269 - INFO - uvicorn.access - 10.40.12.38:63665:0 - "POST /generate HTTP/1.1" 200
+2025-05-20 13:58:51,104 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-05-20 14:07:38,729 - INFO - faiss.loader - Loading faiss.
+2025-05-20 14:07:38,787 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-20 14:07:38,809 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-21 00:41:04,959 - INFO - faiss.loader - Loading faiss.
+2025-05-21 00:41:05,273 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-21 00:41:05,282 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-21 00:41:44,389 - INFO - uvicorn.access - 10.40.100.92:58826:0 - "OPTIONS /generate HTTP/1.1" 200
+2025-05-21 00:41:47,524 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-21 00:41:47,542 - INFO - uvicorn.access - 10.40.100.92:58826:0 - "POST /generate HTTP/1.1" 200
+2025-05-21 00:42:51,542 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-05-21 01:27:07,603 - INFO - faiss.loader - Loading faiss.
+2025-05-21 01:27:07,639 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-21 01:27:07,647 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-21 02:26:56,962 - INFO - faiss.loader - Loading faiss.
+2025-05-21 02:26:57,005 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-21 02:26:57,017 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-21 02:27:31,251 - INFO - faiss.loader - Loading faiss.
+2025-05-21 02:27:31,296 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-21 02:27:31,309 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-21 02:27:59,089 - INFO - faiss.loader - Loading faiss.
+2025-05-21 02:28:32,444 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-21 02:28:32,455 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-21 02:28:37,018 - INFO - faiss.loader - Loading faiss.
+2025-05-21 02:28:37,053 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-21 02:28:37,064 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-21 02:37:10,420 - INFO - faiss.loader - Loading faiss.
+2025-05-21 02:37:10,454 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-21 02:37:10,464 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-21 02:38:14,014 - INFO - uvicorn.access - 10.40.100.92:62673:0 - "OPTIONS /generate HTTP/1.1" 200
+2025-05-21 02:38:14,031 - INFO - uvicorn.access - 10.40.100.92:62673:0 - "POST /generate HTTP/1.1" 200
+2025-05-21 02:38:38,629 - INFO - faiss.loader - Loading faiss.
+2025-05-21 02:38:38,684 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-21 02:38:38,699 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-21 02:38:47,402 - INFO - uvicorn.access - 10.40.100.92:62673:0 - "POST /generate HTTP/1.1" 200
+2025-05-21 02:38:49,333 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-21 02:39:07,876 - INFO - faiss.loader - Loading faiss.
+2025-05-21 02:39:07,916 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-21 02:39:07,925 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-21 02:42:05,390 - INFO - uvicorn.access - 10.40.100.92:62673:0 - "POST /generate HTTP/1.1" 200
+2025-05-21 02:42:06,760 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-21 02:43:19,588 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-05-21 02:59:54,854 - INFO - uvicorn.access - 10.40.100.92:63205:0 - "OPTIONS /generate HTTP/1.1" 200
+2025-05-21 02:59:54,863 - INFO - uvicorn.access - 10.40.100.92:63205:0 - "POST /generate HTTP/1.1" 200
+2025-05-21 02:59:55,842 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-21 03:01:04,943 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-05-21 03:13:58,119 - INFO - faiss.loader - Loading faiss.
+2025-05-21 03:13:58,156 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-21 03:13:58,166 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-21 03:14:19,011 - INFO - uvicorn.access - 10.40.100.92:63619:0 - "OPTIONS /generate HTTP/1.1" 200
+2025-05-21 03:14:19,027 - INFO - uvicorn.access - 10.40.100.92:63619:0 - "POST /generate HTTP/1.1" 200
+2025-05-21 03:14:20,994 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-21 03:15:26,737 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-05-21 03:32:13,797 - INFO - faiss.loader - Loading faiss.
+2025-05-21 03:32:13,846 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-21 03:32:13,858 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-21 03:36:03,753 - INFO - uvicorn.access - 10.40.100.92:64165:0 - "OPTIONS /generate HTTP/1.1" 200
+2025-05-21 03:36:03,771 - INFO - uvicorn.access - 10.40.100.92:64165:0 - "POST /generate HTTP/1.1" 200
+2025-05-21 03:36:05,680 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-21 03:37:10,503 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-05-21 12:57:16,365 - INFO - uvicorn.access - 10.40.12.134:53429:0 - "OPTIONS /generate HTTP/1.1" 200
+2025-05-21 12:57:16,511 - INFO - uvicorn.access - 10.40.12.134:53429:0 - "POST /generate HTTP/1.1" 200
+2025-05-21 12:57:24,516 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-21 12:58:03,475 - INFO - uvicorn.access - 10.40.12.134:53457:0 - "POST /generate HTTP/1.1" 200
+2025-05-21 12:58:56,116 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-21 13:02:26,617 - INFO - uvicorn.access - 10.40.12.134:53457:0 - "POST /generate HTTP/1.1" 200
+2025-05-21 13:02:54,941 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-21 13:11:08,806 - INFO - faiss.loader - Loading faiss.
+2025-05-21 13:11:09,110 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-21 13:11:09,120 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-21 13:11:30,185 - INFO - uvicorn.access - 10.40.12.134:58111:0 - "OPTIONS /generate HTTP/1.1" 200
+2025-05-21 13:11:30,346 - INFO - uvicorn.access - 10.40.12.134:58111:0 - "POST /generate HTTP/1.1" 200
+2025-05-21 13:11:38,134 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-21 13:13:37,080 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-05-21 13:17:10,355 - INFO - uvicorn.access - 10.40.12.134:58111:0 - "POST /generate HTTP/1.1" 200
+2025-05-21 13:17:14,295 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-21 13:23:22,020 - INFO - uvicorn.access - 10.40.12.134:58111:0 - "OPTIONS /generate HTTP/1.1" 200
+2025-05-21 13:23:22,267 - INFO - uvicorn.access - 10.40.12.134:58111:0 - "POST /generate HTTP/1.1" 200
+2025-05-21 13:23:26,664 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-21 13:24:36,394 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-05-21 13:32:38,487 - INFO - uvicorn.access - 10.40.12.134:58111:0 - "POST /generate HTTP/1.1" 200
+2025-05-21 13:32:43,100 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-21 13:33:52,527 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-05-27 00:46:47,966 - INFO - faiss.loader - Loading faiss.
+2025-05-27 00:46:48,224 - INFO - faiss.loader - Successfully loaded faiss.
+2025-05-27 00:46:48,237 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-05-27 00:51:21,593 - INFO - uvicorn.access - 10.40.100.92:49941:0 - "OPTIONS /generate HTTP/1.1" 200
+2025-05-27 00:51:22,561 - INFO - uvicorn.access - 10.40.100.92:49941:0 - "POST /generate HTTP/1.1" 200
+2025-05-27 00:51:26,486 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-27 00:53:19,802 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-05-27 00:53:52,314 - INFO - uvicorn.access - 10.40.100.92:49941:0 - "POST /generate HTTP/1.1" 200
+2025-05-27 00:54:02,267 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-27 00:55:52,925 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-05-27 02:19:12,876 - INFO - uvicorn.access - 10.40.104.69:53527:0 - "OPTIONS /generate HTTP/1.1" 200
+2025-05-27 02:19:12,890 - INFO - uvicorn.access - 10.40.104.69:53527:0 - "POST /generate HTTP/1.1" 200
+2025-05-27 02:19:17,142 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-05-27 02:20:44,393 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-06-02 04:01:44,327 - INFO - uvicorn.access - 10.40.4.118:58952:0 - "GET /docs HTTP/1.1" 200
+2025-06-02 04:01:46,643 - INFO - uvicorn.access - 10.40.4.118:58952:0 - "GET /openapi.json HTTP/1.1" 200
+2025-06-02 04:04:18,028 - INFO - uvicorn.access - 10.40.4.118:59524:0 - "GET /docs HTTP/1.1" 200
+2025-06-02 04:04:18,890 - INFO - uvicorn.access - 10.40.4.118:59524:0 - "GET /openapi.json HTTP/1.1" 200
+2025-06-02 04:11:02,809 - INFO - uvicorn.access - 10.40.4.118:60819:0 - "OPTIONS /generate HTTP/1.1" 200
+2025-06-02 04:11:02,865 - INFO - uvicorn.access - 10.40.4.118:60819:0 - "POST /generate HTTP/1.1" 200
+2025-06-02 04:11:05,093 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-06-02 04:12:42,185 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-06-06 02:30:32,409 - INFO - uvicorn.access - 10.40.4.118:57213:0 - "OPTIONS /generate HTTP/1.1" 200
+2025-06-06 02:30:32,475 - INFO - uvicorn.access - 10.40.4.118:57213:0 - "POST /generate HTTP/1.1" 200
+2025-06-06 02:30:35,062 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-06-06 02:31:50,437 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-06-06 03:12:48,253 - INFO - uvicorn.access - 10.40.4.118:57755:0 - "GET /docs HTTP/1.1" 200
+2025-06-06 03:12:50,463 - INFO - uvicorn.access - 10.40.4.118:57755:0 - "GET /openapi.json HTTP/1.1" 200
+2025-06-06 03:22:42,510 - INFO - uvicorn.access - 10.40.4.118:58745:0 - "OPTIONS /generate HTTP/1.1" 200
+2025-06-06 03:22:42,576 - INFO - uvicorn.access - 10.40.4.118:58745:0 - "POST /generate HTTP/1.1" 200
+2025-06-06 03:22:43,358 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-06-06 03:24:05,261 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-06-09 01:46:23,676 - INFO - uvicorn.access - 10.40.4.118:61248:0 - "GET /docs HTTP/1.1" 200
+2025-06-09 01:46:26,286 - INFO - uvicorn.access - 10.40.4.118:61248:0 - "GET /openapi.json HTTP/1.1" 200
+2025-06-09 04:08:55,062 - INFO - uvicorn.access - 10.40.4.118:64550:0 - "GET / HTTP/1.1" 200
+2025-06-11 02:49:26,886 - INFO - faiss.loader - Loading faiss.
+2025-06-11 02:49:27,396 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 02:49:27,418 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:21:31,455 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:21:31,642 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:21:31,726 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:21:51,126 - ERROR - uvicorn.error - Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 123, in run
+    raise KeyboardInterrupt()
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 699, in lifespan
+    await receive()
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\lifespan\on.py", line 137, in receive
+    return await self.receive_queue.get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\queues.py", line 186, in get
+    await getter
+asyncio.exceptions.CancelledError
+
+2025-06-11 03:27:03,820 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:27:04,133 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:27:04,151 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:30:38,716 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:30:39,595 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:30:39,610 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:31:09,012 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "GET / HTTP/1.1" 200
+2025-06-11 03:31:09,110 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "GET /favicon.ico HTTP/1.1" 404
+2025-06-11 03:31:10,554 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "GET /docs HTTP/1.1" 200
+2025-06-11 03:31:11,105 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "GET /openapi.json HTTP/1.1" 200
+2025-06-11 03:36:21,822 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:36:21,979 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:36:22,016 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:36:29,564 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:36:29,714 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:36:29,755 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:36:30,756 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "GET /docs HTTP/1.1" 200
+2025-06-11 03:36:31,180 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "GET /openapi.json HTTP/1.1" 200
+2025-06-11 03:38:32,018 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:38:32,211 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:38:32,237 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:38:35,077 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:38:35,341 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:38:35,431 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:38:43,772 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "GET /docs HTTP/1.1" 200
+2025-06-11 03:38:43,937 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "GET /openapi.json HTTP/1.1" 200
+2025-06-11 03:38:49,369 - ERROR - uvicorn.error - Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 123, in run
+    raise KeyboardInterrupt()
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 699, in lifespan
+    await receive()
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\lifespan\on.py", line 137, in receive
+    return await self.receive_queue.get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\queues.py", line 186, in get
+    await getter
+asyncio.exceptions.CancelledError
+
+2025-06-11 03:39:09,829 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "POST /generate HTTP/1.1" 422
+2025-06-11 03:42:05,943 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:42:08,059 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:42:08,117 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:42:46,531 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:42:46,688 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:42:46,719 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:42:52,883 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:42:53,152 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:42:53,189 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:43:22,647 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "GET /docs HTTP/1.1" 200
+2025-06-11 03:43:22,958 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "GET /openapi.json HTTP/1.1" 200
+2025-06-11 03:44:03,647 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:44:03,752 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:44:03,784 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:44:08,385 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:44:08,658 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:44:08,699 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:44:11,792 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "POST /generate HTTP/1.1" 200
+2025-06-11 03:44:20,055 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-06-11 03:48:32,707 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:48:32,772 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:48:32,792 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:49:15,365 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "POST /generate HTTP/1.1" 200
+2025-06-11 03:49:17,669 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-06-11 03:50:35,246 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:50:35,306 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:50:35,328 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:50:37,843 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:50:37,895 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:50:37,911 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:50:48,849 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "GET /docs HTTP/1.1" 200
+2025-06-11 03:50:49,214 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "GET /openapi.json HTTP/1.1" 200
+2025-06-11 03:50:52,766 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "POST /generate HTTP/1.1" 200
+2025-06-11 03:50:57,893 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-06-11 03:51:19,910 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "POST /generate HTTP/1.1" 200
+2025-06-11 03:51:23,587 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-06-11 03:53:47,738 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:53:47,803 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:53:47,837 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:53:57,662 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:54:09,341 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:54:09,381 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:54:19,225 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "GET /docs HTTP/1.1" 200
+2025-06-11 03:54:19,828 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "GET /openapi.json HTTP/1.1" 200
+2025-06-11 03:54:24,944 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "POST /generate HTTP/1.1" 200
+2025-06-11 03:55:57,136 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:55:57,309 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:55:57,354 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:56:09,435 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:56:09,601 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:56:09,633 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:56:27,024 - ERROR - uvicorn.error - Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 123, in run
+    raise KeyboardInterrupt()
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 699, in lifespan
+    await receive()
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\lifespan\on.py", line 137, in receive
+    return await self.receive_queue.get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\queues.py", line 186, in get
+    await getter
+asyncio.exceptions.CancelledError
+
+2025-06-11 03:56:29,027 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:56:29,092 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:56:29,119 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:56:35,317 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:56:35,368 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:56:35,387 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:56:38,510 - INFO - uvicorn.access - 10.40.100.92:49829:0 - "POST /generate HTTP/1.1" 200
+2025-06-11 03:56:40,975 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-06-11 03:56:41,630 - ERROR - uvicorn.error - Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 123, in run
+    raise KeyboardInterrupt()
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 699, in lifespan
+    await receive()
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\lifespan\on.py", line 137, in receive
+    return await self.receive_queue.get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\queues.py", line 186, in get
+    await getter
+asyncio.exceptions.CancelledError
+
+2025-06-11 03:57:10,543 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:57:10,618 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:57:10,634 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 03:57:20,609 - INFO - faiss.loader - Loading faiss.
+2025-06-11 03:57:20,654 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 03:57:20,668 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
