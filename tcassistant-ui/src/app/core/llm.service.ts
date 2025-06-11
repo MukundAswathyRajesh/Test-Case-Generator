@@ -6,8 +6,7 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root'
 })
 export class LlmService {
-  readonly api_root = 'http://10.40.36.150/';
-  readonly model_name='gemma3:4b'
+  readonly api_root = 'http://localhost/';
   abortController: AbortController | null;
   constructor(private http: HttpClient) {   
     this.abortController = null; 
@@ -15,7 +14,7 @@ export class LlmService {
 
   generateScenarios(ac: string, family: string,area:string, type:string): Observable<any> {
     this.abortController = new AbortController();
-    const body = { question:ac,testCaseType:type,area:area,family:family}//,messages:[{role:"system",content:"You are a MobiControl Expert. Answer based on the context.\n\nContext: "+context},{role:"user",content:ac}] };
+    const body = { question:ac,testCaseType:type,area:area,family:family};
     return this.getStreamPost(this.api_root+'generate', body);
     
   }
@@ -28,7 +27,7 @@ export class LlmService {
           'Content-Type': 'application/json'
         },
         body: data,
-        signal: this.abortController?.signal // Pass the abort signal to the fetch request
+        signal: this.abortController?.signal
       })
         .then(response => {
           if (!response.body) {
@@ -38,8 +37,7 @@ export class LlmService {
           const decoder = new TextDecoder();
           let buffer = '';
           const readChunk = (): void => {
-            reader.read().then(({ done, value }) => {
-              
+            reader.read().then(({ done, value }) => {              
               buffer = decoder.decode(value, { stream: true });
               if (done) {
                 // Process any remaining buffered text.
@@ -72,12 +70,11 @@ export class LlmService {
   abortGeneration(): void {
     if(this.abortController) {
       try {
-        this.abortController.abort("Request aborted by user."); // assuming you're using AbortController
+        this.abortController.abort("Request aborted by user."); 
       } catch (error: any) {
         if (error.name !== 'AbortError') {
           console.error('Unexpected error during abort:', error);
         } else {
-          // Optionally log or ignore AbortError
           console.log('Generation aborted by user.');
         }
       }
