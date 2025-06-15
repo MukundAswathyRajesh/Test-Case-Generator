@@ -66,8 +66,7 @@ class VectorStoreConnection:
         else:
             self.create_vstore()
         
-    def findRelatedDocs(self,question):
-        k = 2 
+    def findRelatedDocs(self,question,k):
         similardocs=self.vectorstore.similarity_search_with_score(question,k=k)
         sourceUrls=[]
         docs=[]

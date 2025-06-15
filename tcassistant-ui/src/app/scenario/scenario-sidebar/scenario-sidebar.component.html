@@ -5,8 +5,8 @@
       <div class="tcType-list">
         <!-- Planner Agent -->
         
-<div *ngFor="let tcType of tcTypes" class="tcType-card" 
-             (click)="selectType(tcType.name)" [class.selected]="selectedType === tcType.name">
+<div *ngFor="let tcType of values" class="tcType-card" 
+             (click)="selectType(tcType.value)" [class.selected]="selectedType === tcType.value">
      <div class="tcType-icon">
      <i class="{{ tcType.icon }}"></i>
      </div>

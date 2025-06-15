@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { ScenarioService } from 'src/app/core/scenario.service';
 import { StorageService } from 'src/app/core/storage.service';
+import {TC_TYPES} from 'src/app/shared/constants';
 
 @Component({
   selector: 'app-scenario-sidebar',
@@ -8,27 +9,11 @@ import { StorageService } from 'src/app/core/storage.service';
   styleUrls: ['./scenario-sidebar.component.css']
 })
 export class ScenarioSidebarComponent {
-  // savedScenarios: Scenario[] = [];
+  tcTypes=TC_TYPES;
   areas=["Policies-App","Policies-Compliance","Policies-Enrollment","Others"];
   families=["Android","Apple","Windows","macOS","Linux","ChromeOS"];
-  tcTypes = [
-    {
-      icon: 'fas fa-wrench',
-      name: 'Functionality Test Case',
-      description: 'Normal functionality test case'
-    },
-    {
-      icon: 'fas fa-paint-brush',
-      name: 'UI Test Case',
-      description: 'MobiControl WebConsole UI test cases.'
-    },
-    {
-      icon: 'fas fa-code',
-      name: 'API Test Case',
-      description: 'Test cases for API endpoints.'
-    }
-  ];
-  selectedType: string = 'Functionality Test Case';
+  
+  selectedType: string = 'functional';
 
   constructor(private scenarioService: ScenarioService) { }
 
@@ -37,7 +22,7 @@ export class ScenarioSidebarComponent {
   }
   selectType(type:string): void {
     this.selectedType = type;
-    this.scenarioService.type = type;
+    this.scenarioService.setType(type);
   }
   setArea(event:Event): void {
     this.scenarioService.area = (event.target as HTMLSelectElement).value;;
@@ -45,7 +30,9 @@ export class ScenarioSidebarComponent {
   setFamily(event:Event): void {
     this.scenarioService.family = (event.target as HTMLSelectElement).value;
   }
-
+  get values() {
+    return Object.values(this.tcTypes);
+  }
   getSavedScenarios(): void {
     // TODO: Fetch saved scenarios from StorageService and update the view.
   }

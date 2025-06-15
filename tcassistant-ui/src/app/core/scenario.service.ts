@@ -14,12 +14,14 @@ export class ScenarioService {
   text$= this.messageObs.asObservable();
   private progressObs = new BehaviorSubject<boolean>(false);
   progress$= this.progressObs.asObservable();
+  
+  private typeObs = new BehaviorSubject<string>("functional");
+  type$= this.typeObs.asObservable();
 
   messages:ChatMessage[]=[];
 
   family:string="";
   area:string="";
-  type:string="";
   processInput(ac: string, context?: string): any {
     // TODO: Preprocess and validate the provided Acceptance Criteria and optional context.
     // Return an InputData object.
@@ -37,7 +39,7 @@ async requestScenarioGeneration(
       try {
         this.messages.push(new ChatMessage(ac,MessageType.UserMessage));        
         this.progressObs.next(true);
-        const scenarioStream = this.llmService.generateScenarios(ac, this.family, this.area, this.type);
+        const scenarioStream = this.llmService.generateScenarios(ac, this.family, this.area, this.typeObs.getValue());
         await scenarioStream.subscribe({next:(chunk: any) => {
           console.log(chunk);
           // Append each chunk as it arrives.
@@ -92,5 +94,8 @@ async requestScenarioGeneration(
   }
   setArea(area: string): void {
     this.area = area;
+  }
+  setType(type:string):void{
+    this.typeObs.next(type);
   }
 }

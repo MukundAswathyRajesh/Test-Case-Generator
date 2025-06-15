@@ -4,18 +4,24 @@ import { MarkdownService } from 'ngx-markdown';
 import { ScenarioService } from 'src/app/core/scenario.service';
 import { ChatMessage } from 'src/app/models/chatmessage-model';
 import { MessageType } from 'src/app/models/messagetype-enum';
+import {TC_TYPES} from 'src/app/shared/constants';
 
 @Component({
   selector: 'app-scenario-output',
   templateUrl: './scenario-output.component.html',
   styleUrls: ['./scenario-output.component.css']
 })
+
+
+
 export class ScenarioOutputComponent {
   MessageType = MessageType; 
   private chatSubscription!: Subscription;
   private progressSubscrption!: Subscription;
+  private typeSubscrption!: Subscription;
   isLoading: boolean = false;
   messages: ChatMessage[]=[];
+  welcomeText: string = "";
   htmlText: string = "";
   @ViewChild('scrollBottom') private scrollBottom!: ElementRef;
 constructor(private scenarioService: ScenarioService,private markdownService: MarkdownService) {}
@@ -33,6 +39,8 @@ ngOnInit(): void {
    this.progressSubscrption = this.scenarioService.progress$.subscribe((progress) => {
     this.messages=this.scenarioService.messages;
     this.setLoadingState(progress);});
+   this.typeSubscrption = this.scenarioService.type$.subscribe((type) => {
+    this.setWelcomeText(type);});
     
     this.scrollToBottom();
 }
@@ -44,6 +52,9 @@ ngOnDestroy(): void {
   } 
   if (this.progressSubscrption) {
     this.progressSubscrption.unsubscribe();
+  }
+  if (this.typeSubscrption) {
+    this.typeSubscrption.unsubscribe();
   }
 }
 
@@ -81,6 +92,10 @@ onGenerateMore(): void {
 setLoadingState(isLoading: boolean): void {
   // TODO: Manage UI loading state (e.g., show/hide a spinner).
   this.isLoading = isLoading;
+}
+setWelcomeText(type: string): void {
+  // TODO: Manage UI loading state (e.g., show/hide a spinner).
+	this.welcomeText= TC_TYPES[type as keyof typeof TC_TYPES].welcomeText;
 }
 
 viewScenarioDetails(scenarioId: string): void {

@@ -2,12 +2,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from langchain_core.exceptions import OutputParserException
 from singleton import singleton
-
-class UserQuestion(BaseModel):
-    family: str = Field(default="",examples=["Windows","Android","Apple","Linux","ChromeOS"])
-    testCasetype: str = Field(default="Functional",examples=["Functional","API","UI"])
-    area: str=Field(default="",examples=["Profiles","Policies"])
-    question: str = Field(examples=["Create a test case for device group creation."])
+from models.models import UserQuestion
 
 def GenerateURLText(urls):
     urlText="**Source URLS used for the test case**\n"
@@ -20,6 +15,8 @@ def GenerateURLText(urls):
         
 def generateAnswer(item: UserQuestion):
     try:
+        if not item.testCaseType:
+            return {'message': 'Invalid Test Case Type.'}, 400            
         if not item.question:
             return {'message': 'Question is required.'}, 400
         sourceUrls , docStream= singleton.rag.answerQuestion(item)
@@ -31,7 +28,7 @@ def generateAnswer(item: UserQuestion):
             except OutputParserException as e:
                 yield "Parsing error occured in LLM response"
             except Exception as e:
-                yield "LLM Exception occured"        
+                yield f"LLM Exception occured. Error: {str(e)}"        
         headers={
             "Content-Type": "text/event-stream","Cache-Control": "no-cache","Connection": "keep-alive",
             }

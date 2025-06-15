@@ -5,6 +5,7 @@ from langchain_core.prompts import ChatPromptTemplate
 
 from .sql_connection import SQLConnection
 from .vector_store import VectorStoreConnection
+from models.models import TestCaseType
 import json
 
 models=[
@@ -14,54 +15,103 @@ models=[
 class RAGBot:    
     model_name=models[4]
     ragLogPath="ragLogs.log"
-    system_prompt="{context}"
+    fetch_k=3
     vstoreConnection=None
     sqlConnection=None
-    chain=None
+    
+    func_prompt="{context}"
+    api_prompt="{context}"
+    ui_prompt="{context}"
+    functionalChain=None
+    apiChain=None
+    uiChain=None
 
     def __init__(self):
         self.vstoreConnection=VectorStoreConnection()
-        self.create_chain()
+        #self.fetchPromptAndModel(TestCaseType.Functional)
+        self.fetchPromptAndModel(TestCaseType.API)
+        #self.fetchPromptAndModel(TestCaseType.UI)
         
-    def changeModel(self,model):
+    def changeModelandPrompt(self,model,prompt,testCaseType): 
+        modelChanged = self.model_name != model
         if(model not in models):
             return False
         self.model_name=model
-        self.chain=None
-        self.create_chain()
-        return True
+        #if(testCaseType == TestCaseType.Functional and (modelChanged or self.func_prompt != prompt)):
+         #   self.func_prompt=prompt
+          #  self.functionalChain=None
+           # self.createFuntionalChain()
+        if(testCaseType == TestCaseType.API and (modelChanged or self.api_prompt != prompt)):            
+            self.api_prompt=prompt
+            self.apiChain=None
+            self.createApiChain()
+        #elif(testCaseType == TestCaseType.UI and (modelChanged or self.ui_prompt != prompt)):            
+         #   self.ui_prompt=prompt
+          #  self.uiChain=None
+           # self.createUiChain()
     
-    def fetchPromptAndModel(self):
+    def fetchPromptAndModel(self,testCaseType):
         # Open the JSON file
         with open('appConfig.json', 'r') as file:
             data = json.load(file)
             model=data.get("model","")
-            self.system_prompt=data.get("prompt",self.system_prompt)
-            if(model != self.model_name):
-                print(f"Setting{model}")
-                self.changeModel(model)
+            self.fetch_k=data.get("fetch_k",3)
+            prompt=data.get("prompts",{}).get(testCaseType,"{context}")
+            self.changeModelandPrompt(model,prompt,testCaseType)
        
-    def create_chain(self):
-        llm=OllamaLLM(model=self.model_name,num_thread=14,temperature=0.3,num_ctx=8192,keep_alive=-1)
+    def createFuntionalChain(self):
+        llm=OllamaLLM(model=self.model_name,num_thread=5,temperature=0.3,num_ctx=8192,keep_alive=-1)
         
         qa_prompt = ChatPromptTemplate.from_messages(
             [
-                 ("system", self.system_prompt),
-                # ("placeholder", "{chat_history}"),
+                 ("system", self.func_prompt),
                 ("user", "Create Test cases for: \"{input}\""),
             ]
         )
-        self.chain = create_stuff_documents_chain(llm, qa_prompt)
-        print("Chain created with Model",self.model_name)
+        try:
+            self.functionalChain = create_stuff_documents_chain(llm, qa_prompt)
+        except Exception as e:
+            print("Exception Occured")
+        print("Functional TestCase Chain created with Model",self.model_name)
+
+    def createApiChain(self):
+        llm=OllamaLLM(model=self.model_name,num_thread=16,temperature=0.3,num_ctx=8192,keep_alive=-1)
+        
+        qa_prompt = ChatPromptTemplate.from_messages(
+            [
+                 ("system", self.api_prompt),
+                ("user", "Create API Test cases for: \"{input}\""),
+            ]
+        )
+        try:
+            self.apiChain = create_stuff_documents_chain(llm, qa_prompt)
+        except Exception as e:
+            print("Exception Occured")
+        print("APIChain created with Model",self.model_name)
+
+    def createUiChain(self):
+        llm=OllamaLLM(model=self.model_name,num_thread=5,temperature=0.3,num_ctx=8192,keep_alive=-1)
+        
+        qa_prompt = ChatPromptTemplate.from_messages(
+            [
+                 ("system", self.ui_prompt),
+                ("user", "Create UI Test cases for: \"{input}\""),
+            ]
+        )
+        try:
+            self.uiChain = create_stuff_documents_chain(llm, qa_prompt)
+        except Exception as e:
+            print("Exception Occured")
+        print("UI Chain created with Model",self.model_name)
 
     def answerQuestion(self,request):    
-        self.fetchPromptAndModel()
-        docs,sourceUrls=self.vstoreConnection.findRelatedDocs(request.question)
-        #with open('ragLogs.logs', 'a') as f:
-         #   f.write(self.timeText("Fetched Docs. ")+'\n')
-        for doc in docs:
-            print(f"DOC FETCHED  :  {doc}\n\n") 
-        return sourceUrls,self.chain.astream({"context":docs,"input":request.question})
-        #return sourceUrls,self.chain.invoke({"context":docs,"input":question})
-        #return [],""
-    
+        self.fetchPromptAndModel(request.testCaseType)
+        #if(request.testCaseType == TestCaseType.Functional):
+         #   docs,sourceUrls=self.vstoreConnection.findRelatedDocs(request.question,self.fetch_k)
+         #   for doc in docs:
+          #      print(f"FUNC DOC FETCHED  :  {doc}\n\n") 
+           # return sourceUrls,self.functionalChain.astream({"context":docs,"input":request.question})
+        if(request.testCaseType == TestCaseType.API):
+            return [],self.apiChain.astream({"context":[],"input":request.question})
+        if(request.testCaseType == TestCaseType.UI):
+            return [],self.uiChain.astream({"context":[],"input":request.question})

@@ -480,3 +480,597 @@ asyncio.exceptions.CancelledError
 2025-06-11 03:57:20,609 - INFO - faiss.loader - Loading faiss.
 2025-06-11 03:57:20,654 - INFO - faiss.loader - Successfully loaded faiss.
 2025-06-11 03:57:20,668 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 04:54:30,052 - INFO - faiss.loader - Loading faiss.
+2025-06-11 04:54:30,095 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 04:54:30,118 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 04:55:24,028 - INFO - faiss.loader - Loading faiss.
+2025-06-11 04:55:24,073 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 04:55:24,087 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 04:57:04,002 - INFO - faiss.loader - Loading faiss.
+2025-06-11 04:57:04,074 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 04:57:04,096 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 04:58:23,269 - INFO - faiss.loader - Loading faiss.
+2025-06-11 04:58:23,328 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 04:58:23,353 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 05:00:17,345 - INFO - faiss.loader - Loading faiss.
+2025-06-11 05:00:17,487 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 05:00:17,607 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 05:01:37,285 - INFO - faiss.loader - Loading faiss.
+2025-06-11 05:01:37,325 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 05:01:37,339 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 05:15:17,477 - INFO - faiss.loader - Loading faiss.
+2025-06-11 05:15:17,527 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 05:15:17,545 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 05:31:45,665 - INFO - faiss.loader - Loading faiss.
+2025-06-11 05:31:45,712 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 05:31:45,732 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 05:32:21,851 - INFO - faiss.loader - Loading faiss.
+2025-06-11 05:32:21,904 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 05:32:21,919 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 06:11:30,926 - INFO - faiss.loader - Loading faiss.
+2025-06-11 06:11:31,002 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 06:11:31,017 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 06:16:55,398 - INFO - faiss.loader - Loading faiss.
+2025-06-11 06:16:55,432 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 06:16:55,444 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 06:18:18,040 - INFO - faiss.loader - Loading faiss.
+2025-06-11 06:18:18,422 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 06:18:18,491 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 06:19:24,076 - INFO - faiss.loader - Loading faiss.
+2025-06-11 06:19:24,119 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 06:19:24,131 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 06:21:02,946 - INFO - faiss.loader - Loading faiss.
+2025-06-11 06:21:03,165 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 06:21:03,273 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 06:21:14,427 - INFO - faiss.loader - Loading faiss.
+2025-06-11 06:21:14,955 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 06:21:15,069 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 06:24:25,239 - INFO - faiss.loader - Loading faiss.
+2025-06-11 06:24:25,309 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 06:24:25,336 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 06:26:07,174 - INFO - faiss.loader - Loading faiss.
+2025-06-11 06:26:07,682 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 06:26:07,801 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 06:26:10,379 - INFO - faiss.loader - Loading faiss.
+2025-06-11 06:26:31,720 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 06:26:31,765 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 06:26:58,913 - INFO - faiss.loader - Loading faiss.
+2025-06-11 06:26:58,915 - INFO - faiss.loader - Loading faiss.
+2025-06-11 06:26:59,776 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 06:26:59,850 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 06:26:59,851 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 06:26:59,907 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 06:28:28,842 - INFO - faiss.loader - Loading faiss.
+2025-06-11 06:28:28,936 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 06:28:28,950 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 06:28:29,401 - INFO - faiss.loader - Loading faiss.
+2025-06-11 06:28:29,504 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 06:28:29,533 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 06:36:27,398 - INFO - faiss.loader - Loading faiss.
+2025-06-11 06:36:27,524 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 06:36:27,567 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 06:36:28,705 - INFO - faiss.loader - Loading faiss.
+2025-06-11 06:36:31,785 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 06:36:31,839 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 10:50:59,781 - INFO - faiss.loader - Loading faiss.
+2025-06-11 10:50:59,819 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 10:50:59,834 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 10:52:30,366 - INFO - faiss.loader - Loading faiss.
+2025-06-11 10:52:30,423 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 10:52:30,452 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:03:07,521 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:03:07,574 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:03:07,590 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:03:08,025 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:03:08,072 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:03:08,097 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:08:25,346 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:08:25,382 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:08:25,395 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:08:25,738 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:08:25,789 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:08:25,807 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:08:33,915 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:08:33,961 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:08:33,977 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:08:36,603 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:08:36,651 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:08:36,665 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:09:13,208 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:09:13,297 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:09:13,309 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:09:13,317 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:09:13,384 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:09:13,416 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:10:26,883 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:10:26,945 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:10:26,966 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:10:27,657 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:10:27,727 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:10:27,748 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:11:31,561 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:11:31,610 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:11:31,624 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:11:31,980 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:11:32,022 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:11:32,043 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:12:12,698 - INFO - uvicorn.access - 10.40.14.14:59474:0 - "GET / HTTP/1.1" 200
+2025-06-11 11:12:13,344 - INFO - uvicorn.access - 10.40.14.14:59474:0 - "GET /favicon.ico HTTP/1.1" 404
+2025-06-11 11:12:29,629 - INFO - uvicorn.access - 10.40.14.14:59474:0 - "GET /docs HTTP/1.1" 200
+2025-06-11 11:12:30,135 - INFO - uvicorn.access - 10.40.14.14:59474:0 - "GET /openapi.json HTTP/1.1" 200
+2025-06-11 11:13:16,014 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-06-11 11:13:16,042 - INFO - uvicorn.access - 10.40.14.14:59474:0 - "POST /generate HTTP/1.1" 200
+2025-06-11 11:16:23,058 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:16:23,125 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:16:23,143 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:16:23,755 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:16:23,830 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:16:23,853 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:19:15,399 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-06-11 11:19:15,426 - INFO - uvicorn.access - 10.40.14.14:59474:0 - "POST /generate HTTP/1.1" 200
+2025-06-11 11:48:02,075 - INFO - uvicorn.access - 10.40.14.16:56204:0 - "POST /generate HTTP/1.1" 200
+2025-06-11 11:51:27,509 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:51:27,542 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:51:27,554 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:51:27,877 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:51:27,907 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:51:27,918 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:51:43,428 - INFO - uvicorn.access - 10.40.14.16:56204:0 - "POST /generate HTTP/1.1" 200
+2025-06-11 11:52:00,784 - INFO - uvicorn.access - 10.40.14.16:56204:0 - "POST /generate HTTP/1.1" 200
+2025-06-11 11:52:09,004 - INFO - uvicorn.access - 10.40.14.16:56204:0 - "POST /generate HTTP/1.1" 200
+2025-06-11 11:53:37,074 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:53:37,106 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:53:37,119 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:53:38,011 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:53:38,048 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:53:38,059 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:53:50,473 - INFO - uvicorn.access - 10.40.14.16:56204:0 - "POST /generate HTTP/1.1" 200
+2025-06-11 11:53:50,489 - ERROR - uvicorn.error - Exception in ASGI application
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_utils.py", line 76, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\responses.py", line 263, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\anyio\_backends\_asyncio.py", line 772, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 403, in run_asgi
+    |     result = await app(  # type: ignore[func-returns-value]
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         self.scope, self.receive, self.send
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     )
+    |     ^
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    |     return await self.app(scope, receive, send)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\applications.py", line 112, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    |     raise exc
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    |     await self.simple_response(scope, receive, send, request_headers=headers)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 714, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 734, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 288, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 76, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 74, in app
+    |     await response(scope, receive, send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\responses.py", line 262, in __call__
+    |     with collapse_excgroups():
+    |          ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_utils.py", line 82, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\responses.py", line 266, in wrap
+    |     await func()
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\responses.py", line 246, in stream_response
+    |     async for chunk in self.body_iterator:
+    |     ...<2 lines>...
+    |         await send({"type": "http.response.body", "body": chunk, "more_body": True})
+    |   File "C:\TCAssistant\tcassistant-api\apidocs\chat.py", line 31, in generate
+    |     yield f"LLM Exception occured. Error: {e.message}"
+    |                                            ^^^^^^^^^
+    | AttributeError: 'KeyError' object has no attribute 'message'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 403, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\applications.py", line 112, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 714, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 734, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 74, in app
+    await response(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\responses.py", line 262, in __call__
+    with collapse_excgroups():
+         ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_utils.py", line 82, in collapse_excgroups
+    raise exc
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\responses.py", line 266, in wrap
+    await func()
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\responses.py", line 246, in stream_response
+    async for chunk in self.body_iterator:
+    ...<2 lines>...
+        await send({"type": "http.response.body", "body": chunk, "more_body": True})
+  File "C:\TCAssistant\tcassistant-api\apidocs\chat.py", line 31, in generate
+    yield f"LLM Exception occured. Error: {e.message}"
+                                           ^^^^^^^^^
+AttributeError: 'KeyError' object has no attribute 'message'
+2025-06-11 11:53:59,829 - INFO - uvicorn.access - 10.40.14.16:56204:0 - "POST /generate HTTP/1.1" 200
+2025-06-11 11:53:59,833 - ERROR - uvicorn.error - Exception in ASGI application
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_utils.py", line 76, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\responses.py", line 263, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\anyio\_backends\_asyncio.py", line 772, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 403, in run_asgi
+    |     result = await app(  # type: ignore[func-returns-value]
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         self.scope, self.receive, self.send
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     )
+    |     ^
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    |     return await self.app(scope, receive, send)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\applications.py", line 112, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    |     raise exc
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    |     await self.simple_response(scope, receive, send, request_headers=headers)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 714, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 734, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 288, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 76, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 74, in app
+    |     await response(scope, receive, send)
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\responses.py", line 262, in __call__
+    |     with collapse_excgroups():
+    |          ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_utils.py", line 82, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\responses.py", line 266, in wrap
+    |     await func()
+    |   File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\responses.py", line 246, in stream_response
+    |     async for chunk in self.body_iterator:
+    |     ...<2 lines>...
+    |         await send({"type": "http.response.body", "body": chunk, "more_body": True})
+    |   File "C:\TCAssistant\tcassistant-api\apidocs\chat.py", line 31, in generate
+    |     yield f"LLM Exception occured. Error: {e.message}"
+    |                                            ^^^^^^^^^
+    | AttributeError: 'KeyError' object has no attribute 'message'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 403, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\applications.py", line 112, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 714, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 734, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 74, in app
+    await response(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\responses.py", line 262, in __call__
+    with collapse_excgroups():
+         ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_utils.py", line 82, in collapse_excgroups
+    raise exc
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\responses.py", line 266, in wrap
+    await func()
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\responses.py", line 246, in stream_response
+    async for chunk in self.body_iterator:
+    ...<2 lines>...
+        await send({"type": "http.response.body", "body": chunk, "more_body": True})
+  File "C:\TCAssistant\tcassistant-api\apidocs\chat.py", line 31, in generate
+    yield f"LLM Exception occured. Error: {e.message}"
+                                           ^^^^^^^^^
+AttributeError: 'KeyError' object has no attribute 'message'
+2025-06-11 11:55:18,328 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:55:18,361 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:55:18,373 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:55:19,123 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:55:19,168 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:55:19,185 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:55:33,663 - INFO - uvicorn.access - 10.40.14.16:56204:0 - "POST /generate HTTP/1.1" 200
+2025-06-11 11:56:46,312 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:56:46,346 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:56:46,357 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:56:47,435 - INFO - faiss.loader - Loading faiss.
+2025-06-11 11:56:47,470 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-11 11:56:47,481 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-11 11:56:58,764 - INFO - uvicorn.access - 10.40.14.16:56204:0 - "POST /generate HTTP/1.1" 200
+2025-06-11 11:57:57,933 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-06-12 03:56:33,875 - INFO - uvicorn.access - 10.40.100.92:63666:0 - "POST /generate HTTP/1.1" 422
+2025-06-12 03:57:19,785 - INFO - uvicorn.access - 10.40.100.92:63666:0 - "POST /generate HTTP/1.1" 422
+2025-06-12 03:58:16,333 - INFO - uvicorn.access - 10.40.100.92:63666:0 - "POST /generate HTTP/1.1" 200
+2025-06-12 05:33:51,524 - INFO - faiss.loader - Loading faiss.
+2025-06-12 05:33:51,873 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-12 05:33:51,888 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-12 05:35:56,335 - INFO - uvicorn.access - 10.40.100.92:49366 - "GET / HTTP/1.1" 200
+2025-06-12 05:35:56,487 - INFO - uvicorn.access - 10.40.100.92:49366 - "GET /favicon.ico HTTP/1.1" 404
+2025-06-12 05:37:49,387 - INFO - uvicorn.access - 10.40.100.92:49677:0 - "OPTIONS /generate HTTP/1.1" 200
+2025-06-12 05:37:49,404 - INFO - uvicorn.access - 10.40.100.92:49677:0 - "POST /generate HTTP/1.1" 422
+2025-06-12 05:38:07,444 - INFO - uvicorn.access - 10.40.100.92:49677:0 - "POST /generate HTTP/1.1" 422
+2025-06-12 05:45:56,712 - INFO - uvicorn.access - 10.40.100.92:50291:0 - "POST /generate HTTP/1.1" 422
+2025-06-14 06:22:53,480 - INFO - faiss.loader - Loading faiss.
+2025-06-14 06:22:55,815 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-14 06:22:56,231 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-15 12:15:53,742 - INFO - uvicorn.access - 127.0.0.1:60408 - "GET / HTTP/1.1" 200
+2025-06-15 12:15:54,020 - INFO - uvicorn.access - 127.0.0.1:60408 - "GET /favicon.ico HTTP/1.1" 404
+2025-06-15 12:16:01,631 - INFO - uvicorn.access - 127.0.0.1:60410 - "GET /docs HTTP/1.1" 200
+2025-06-15 12:16:02,719 - INFO - uvicorn.access - 127.0.0.1:60410 - "GET /openapi.json HTTP/1.1" 200
+2025-06-15 12:16:10,914 - INFO - uvicorn.access - 127.0.0.1:60416 - "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404
+2025-06-15 12:16:26,382 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2025-06-15 12:16:26,504 - INFO - uvicorn.access - 127.0.0.1:60435 - "POST /generate HTTP/1.1" 200
+2025-06-15 12:19:24,779 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-06-15 12:31:47,983 - INFO - faiss.loader - Loading faiss.
+2025-06-15 12:31:48,397 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-15 12:31:48,418 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
+2025-06-15 12:33:05,026 - INFO - uvicorn.access - 127.0.0.1:60961 - "POST /generate HTTP/1.1" 200
+2025-06-15 12:33:24,369 - INFO - httpx - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-06-15 12:39:21,595 - ERROR - uvicorn.error - Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 2040, in _run_once
+    handle._run()
+    ~~~~~~~~~~~^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\server.py", line 69, in serve
+    with self.capture_signals():
+         ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 148, in __exit__
+    next(self.gen)
+    ~~~~^^^^^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\server.py", line 330, in capture_signals
+    signal.raise_signal(captured_signal)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 157, in _on_sigint
+    raise KeyboardInterrupt()
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 699, in lifespan
+    await receive()
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\lifespan\on.py", line 137, in receive
+    return await self.receive_queue.get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\queues.py", line 186, in get
+    await getter
+asyncio.exceptions.CancelledError
+
+2025-06-15 12:39:21,640 - ERROR - uvicorn.error - Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 2040, in _run_once
+    handle._run()
+    ~~~~~~~~~~~^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\server.py", line 69, in serve
+    with self.capture_signals():
+         ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 148, in __exit__
+    next(self.gen)
+    ~~~~^^^^^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\server.py", line 330, in capture_signals
+    signal.raise_signal(captured_signal)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 157, in _on_sigint
+    raise KeyboardInterrupt()
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 403, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\applications.py", line 112, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 714, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 734, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\routing.py", line 74, in app
+    await response(scope, receive, send)
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\responses.py", line 263, in __call__
+    async with anyio.create_task_group() as task_group:
+               ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\anyio\_backends\_asyncio.py", line 776, in __aexit__
+    raise exc_val
+  File "C:\Users\atjohn\AppData\Local\Programs\Python\Python313\Lib\site-packages\anyio\_backends\_asyncio.py", line 744, in __aexit__
+    await self._on_completed_fut
+asyncio.exceptions.CancelledError
+2025-06-15 12:39:36,575 - INFO - faiss.loader - Loading faiss.
+2025-06-15 12:40:07,966 - INFO - faiss.loader - Successfully loaded faiss.
+2025-06-15 12:40:07,982 - INFO - faiss - Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes.
