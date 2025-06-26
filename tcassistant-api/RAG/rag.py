@@ -18,6 +18,7 @@ class RAGBot:
     fetch_k=3
     vstoreConnection=None
     sqlConnection=None
+    llm=None
     
     func_prompt="{context}"
     api_prompt="{context}"
@@ -56,12 +57,24 @@ class RAGBot:
             data = json.load(file)
             model=data.get("model","")
             self.fetch_k=data.get("fetch_k",3)
-            prompt=data.get("prompts",{}).get(testCaseType,"{context}")
+            promptPath=data.get("promptPaths",{}).get(testCaseType,"")
+            try:
+                with open(promptPath, 'r', encoding='utf-8') as prompt_file:
+                    prompt = prompt_file.read()
+            except FileNotFoundError:
+                print(f"Prompt file not found: {promptPath}")
+                prompt = "{context}"
+            except Exception as e:
+                print(f"Error reading prompt file {promptPath}: {e}")
+                prompt = "{context}"
             self.changeModelandPrompt(model,prompt,testCaseType)
+
+    def initLLMModel(self):
+        if(self.llm is None):
+            self.llm=OllamaLLM(model=self.model_name,num_thread=15,temperature=0.3,num_ctx=8192,keep_alive=-1)
        
     def createFuntionalChain(self):
-        llm=OllamaLLM(model=self.model_name,num_thread=5,temperature=0.3,num_ctx=8192,keep_alive=-1)
-        
+        self.initLLMModel()        
         qa_prompt = ChatPromptTemplate.from_messages(
             [
                  ("system", self.func_prompt),
@@ -69,14 +82,13 @@ class RAGBot:
             ]
         )
         try:
-            self.functionalChain = create_stuff_documents_chain(llm, qa_prompt)
+            self.functionalChain = create_stuff_documents_chain(self.llm, qa_prompt)
         except Exception as e:
             print("Exception Occured")
         print("Functional TestCase Chain created with Model",self.model_name)
 
     def createApiChain(self):
-        llm=OllamaLLM(model=self.model_name,num_thread=16,temperature=0.3,num_ctx=8192,keep_alive=-1)
-        
+        self.initLLMModel()
         qa_prompt = ChatPromptTemplate.from_messages(
             [
                  ("system", self.api_prompt),
@@ -84,14 +96,13 @@ class RAGBot:
             ]
         )
         try:
-            self.apiChain = create_stuff_documents_chain(llm, qa_prompt)
+            self.apiChain = create_stuff_documents_chain(self.llm, qa_prompt)
         except Exception as e:
             print("Exception Occured")
         print("APIChain created with Model",self.model_name)
 
     def createUiChain(self):
-        llm=OllamaLLM(model=self.model_name,num_thread=5,temperature=0.3,num_ctx=8192,keep_alive=-1)
-        
+        self.initLLMModel()        
         qa_prompt = ChatPromptTemplate.from_messages(
             [
                  ("system", self.ui_prompt),
@@ -99,7 +110,7 @@ class RAGBot:
             ]
         )
         try:
-            self.uiChain = create_stuff_documents_chain(llm, qa_prompt)
+            self.uiChain = create_stuff_documents_chain(self.llm, qa_prompt)
         except Exception as e:
             print("Exception Occured")
         print("UI Chain created with Model",self.model_name)
