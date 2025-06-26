@@ -6,7 +6,7 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root'
 })
 export class LlmService {
-  readonly api_root = 'http://localhost/';
+  readonly api_root = 'http://10.40.36.150:8000/';
   abortController: AbortController | null;
   constructor(private http: HttpClient) {   
     this.abortController = null; 
