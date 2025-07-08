@@ -4,6 +4,7 @@ from langchain_core.exceptions import OutputParserException
 from singleton import singleton
 from models.models import UserQuestion
 
+
 def GenerateURLText(urls):
     urlText="**Source URLS used for the test case**\n"
     urlMap={}
@@ -20,6 +21,8 @@ def generateAnswer(item: UserQuestion):
         if not item.question:
             return {'message': 'Question is required.'}, 400
         sourceUrls , docStream= singleton.rag.answerQuestion(item)
+        if not hasattr(docStream, "__aiter__"):
+            return {"error": "LLM Failed to generate response."}, 500
         async def generate():
             yield GenerateURLText(sourceUrls)
             try:

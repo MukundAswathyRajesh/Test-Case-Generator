@@ -4,7 +4,7 @@
 	"api":"prompts/apiPrompt.txt",
 	"ui":"prompts/apiPrompt.txt"
 },
-"model":"gemma3:1b-it-q4_K_M",
+"model":"gemma3:1b",
 "fetch_k":3
 }
        

@@ -5,10 +5,14 @@ formatters:
 handlers:
   file:
     class: logging.FileHandler
-    filename: uvicorn.log
+    filename: logs/uvicorn.log
     formatter: default
   console:
     class: logging.StreamHandler
+    formatter: default  
+  requests_file:
+    class: logging.FileHandler
+    filename: logs/requests.log
     formatter: default
 loggers:
   uvicorn:
@@ -22,6 +26,10 @@ loggers:
   uvicorn.access:
     level: INFO
     handlers: [file, console]
+    propagate: no
+  requests_logger:
+    level: INFO
+    handlers: [requests_file]
     propagate: no
 root:
   level: INFO
