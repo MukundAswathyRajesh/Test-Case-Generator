@@ -81,15 +81,9 @@ class RAGBot:
                 prompt = "{context}"
             self.changeModelandPrompt(model,prompt,testCaseType)
     
-    def estimate_tokens(self,prompt,request):
-        encoding = tiktoken.get_encoding("gpt2")        
-        formatted_prompt = prompt.format(input=request)
-        tokens = encoding.encode(formatted_prompt)
-        return len(tokens)
-        
     def initLLMModel(self):
         if(self.llm is None):
-            self.llm=OllamaLLM(model=self.model_name,num_thread=15,temperature=0.3,num_ctx=16384,keep_alive=-1)
+            self.llm=OllamaLLM(model=self.model_name,num_thread=13,temperature=0.3,num_ctx=6144,keep_alive=-1)
        
     def createFuntionalChain(self):
         self.initLLMModel()        
@@ -132,15 +126,14 @@ class RAGBot:
         except Exception as e:
             print("Exception Occured")
         print("UI Chain created with Model",self.model_name)
-        
-    def countTokens(self,prompt,request):
-        tokenizer = Tokenizer.from_pretrained(modelNames[self.model_name])
-        formatted_prompt = prompt.format(input=request)
-        encoded=tokenizer.encode(formatted_prompt)
-        print(encoded.num_tokens)
 
+    def estimate_tokens(self,prompt,request):
+        encoding = tiktoken.get_encoding("gpt2")        
+        tokens = encoding.encode(prompt + request.question)
+        return len(tokens)
+        
     def answerQuestion(self,request):        
-        self.request_logger.info(f"CHAT API Request: {request}")
+        self.request_logger.info(f"CHAT API Request: {request.testCaseType} {request.question}")
         self.fetchPromptAndModel(request.testCaseType)
         #if(request.testCaseType == TestCaseType.Functional):
            # docs,sourceUrls=self.vstoreConnection.findRelatedDocs(request.question,self.fetch_k)
