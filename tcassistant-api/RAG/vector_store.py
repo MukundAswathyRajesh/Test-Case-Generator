@@ -26,7 +26,7 @@ class VectorStoreConnection:
 
     def __init__(self):
         self.getVStore()
-        self.sqlConnection=SQLConnection()
+        self.sqlConnection=SQLConnection('helpPage')
 
     def filter_content(self,main_content):
         formatted_text = main_content

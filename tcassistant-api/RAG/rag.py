@@ -2,6 +2,7 @@ from datetime import datetime
 from  langchain_ollama import OllamaLLM
 from langchain.chains.combine_documents import create_stuff_documents_chain
 from langchain_core.prompts import ChatPromptTemplate
+from .bdd_vector_store import BDDVectorStoreConnection
 import openlit
 from langchain.chains import LLMChain
 from .sql_connection import SQLConnection
@@ -26,9 +27,11 @@ class RAGBot:
     model_name='gemma3:1b'
     ragLogPath="ragLogs.log"
     fetch_k=3
-    vstoreConnection=None
     sqlConnection=None
     llm=None
+    
+    helpVstoreConnection=None
+    bddVstoreConnection=None
     
     func_prompt="{context}"
     api_prompt="{context}"
@@ -40,10 +43,11 @@ class RAGBot:
     request_logger=None
 
     def __init__(self):
-        self.vstoreConnection=VectorStoreConnection()
-        #self.fetchPromptAndModel(TestCaseType.Functional)
+        self.helpVstoreConnection=VectorStoreConnection()
+        self.bddVstoreConnection=BDDVectorStoreConnection()
+        # self.fetchPromptAndModel(TestCaseType.Functional)
         self.fetchPromptAndModel(TestCaseType.API)
-        #self.fetchPromptAndModel(TestCaseType.UI)
+        self.fetchPromptAndModel(TestCaseType.UI)
         
         self.request_logger = logging.getLogger("requests_logger")
         
@@ -58,10 +62,10 @@ class RAGBot:
             self.api_prompt=prompt
             self.apiChain=None
             self.createApiChain()
-        #elif(testCaseType == TestCaseType.UI and (modelChanged or self.ui_prompt != prompt)):            
-         #   self.ui_prompt=prompt
-          #  self.uiChain=None
-           # self.createUiChain()
+        elif(testCaseType == TestCaseType.UI and (modelChanged or self.ui_prompt != prompt)):            
+           self.ui_prompt=prompt
+           self.uiChain=None
+           self.createUiChain()
     
     def fetchPromptAndModel(self,testCaseType):
         # Open the JSON file
@@ -135,14 +139,15 @@ class RAGBot:
     def answerQuestion(self,request):        
         self.request_logger.info(f"CHAT API Request: {request.testCaseType} {request.question}")
         self.fetchPromptAndModel(request.testCaseType)
-        #if(request.testCaseType == TestCaseType.Functional):
-           # docs,sourceUrls=self.vstoreConnection.findRelatedDocs(request.question,self.fetch_k)
-           # for doc in docs:
-            #    print(f"FUNC DOC FETCHED  :  {doc}\n\n") 
-            #return sourceUrls,self.functionalChain.astream({"context":docs,"input":request.question})
+        if(request.testCaseType == TestCaseType.Functional):
+            docs,sourceUrls=self.helpVstoreConnection.findRelatedDocs(request.question,self.fetch_k)
+            for doc in docs:
+               print(f"FUNC DOC FETCHED  :  {doc}\n\n") 
+            return sourceUrls,self.functionalChain.astream({"context":docs,"input":request.question})
         if(request.testCaseType == TestCaseType.API):
             self.request_logger.info(f"Request Token Count: {self.estimate_tokens(self.api_prompt, request)}")
             return [],self.apiChain.astream({"context":[],"input":request.question})
         if(request.testCaseType == TestCaseType.UI):
+            docs,sourceUrls=self.bddVstoreConnection.findRelatedDocs(request.question,self.fetch_k)
             return [],self.uiChain.astream({"context":[],"input":request.question})
         return [],[]
