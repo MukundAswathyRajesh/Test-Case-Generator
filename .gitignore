@@ -43,3 +43,4 @@ Thumbs.db
 # DBs
 tcassistant-api/*.db
 tcassistant-api/DB/
+tcassistant-api/.venv/
