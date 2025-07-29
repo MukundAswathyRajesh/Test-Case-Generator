@@ -26,5 +26,8 @@ When <Action to be performed>
 Then <Verification to be done>
 When <Another action if required>
 Then <Another Verification if required>
-Examples:
-<Table of input parameters (only applicable for Scenario Outline)>
+
+Context:
+{context}
+
+Input: 

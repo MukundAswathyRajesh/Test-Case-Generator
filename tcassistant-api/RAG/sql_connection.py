@@ -8,13 +8,16 @@ tableNameMap={
 }
 
 class SQLConnection:
-    dbname= 'RAGchunkstore.db'
+    dbNameMap= {'helpPage':'RAGchunkstore.db','bdd':'BDDRAGchunkstore.db',
+    'bdd-repos':'BDDRAGchunkstore.db'}
     tableName='chunks'
+    dbname='RAGchunkstore.db'
     contentColumn='content'
     idColumn='id'
 
     def __init__(self,tableType):        
-        self.tableName=tableNameMap.get(tableType),'chunks'
+        self.tableName=tableNameMap.get(tableType,'chunks')
+        self.dbname=self.dbNameMap.get(tableType,'RAGchunkstore.db')
         with sqlite3.connect(self.dbname) as connection:
             cursor = connection.cursor()
             cursor.execute(f'CREATE TABLE IF NOT EXISTS "{self.tableName}" ("{self.contentColumn}" TEXT)')

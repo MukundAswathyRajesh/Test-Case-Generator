@@ -1,3 +1,45 @@
+# Root-level ignores
+.env
 *.log
-/tcassistant-api/*.log
-/tcassistant-api/**/*.log
+*.pyc
+*.sqlite3
+
+# Ignore __pycache__ folders recursively
+**/__pycache__/
+
+# Ignore node_modules and build artifacts from Angular (tcassistant-ui)
+tcassistant-ui/node_modules/
+tcassistant-ui/dist/
+tcassistant-ui/.angular/
+tcassistant-ui/.env
+tcassistant-ui/.env.local
+tcassistant-ui/.vscode/
+tcassistant-ui/.idea/
+tcassistant-ui/package-lock.json
+
+# Ignore Python/FASTAPI-related files and folders (tcassistant-api)
+tcassistant-api/__pycache__/
+tcassistant-api/*.pyc
+tcassistant-api/venv/
+tcassistant-api/.env
+tcassistant-api/.vscode/
+tcassistant-api/.idea/
+tcassistant-api/*.sqlite3
+
+# Ignore logs folder inside FASTAPI app
+tcassistant-api/logs/
+
+# IDE/editor backups (common)
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+
+# VSCode settings (if any remain)
+.vscode/
+
+# DBs
+tcassistant-api/*.db
+tcassistant-api/DB/

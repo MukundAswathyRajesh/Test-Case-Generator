@@ -13,7 +13,7 @@ from langchain_community.docstore.in_memory import InMemoryDocstore
 import faiss
 # sys.path.append('./ChatbotSample/TCAssistant/tcassistant-api/RAG')
 
-from sql_connection import SQLConnection
+from .sql_connection import SQLConnection
 
 class BDDVectorStoreConnection:
     persist_directory="faiss_index_BDD"
@@ -50,6 +50,7 @@ class BDDVectorStoreConnection:
 
     def findRelatedDocs(self,question,k):
         similardocs=self.vectorstore.similarity_search_with_score(question,k=k)
+        print(similardocs)
         sourceUrls=[]
         docs=[]
         for doc in similardocs:
@@ -156,6 +157,7 @@ class BDDVectorStoreConnection:
                         processed_files.add(file_path)
                     except UnicodeDecodeError:
                         print(f"UnicodeDecodeError: Unable to read {file_path}")
+        self.vectorstore.save_local(self.persist_directory) 
 
     def authenticate_ghe(self,username, password, base_url):
         """Authenticate GitHub Enterprise with the provided username and password."""

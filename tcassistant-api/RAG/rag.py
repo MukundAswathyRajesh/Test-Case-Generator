@@ -3,7 +3,6 @@ from  langchain_ollama import OllamaLLM
 from langchain.chains.combine_documents import create_stuff_documents_chain
 from langchain_core.prompts import ChatPromptTemplate
 from .bdd_vector_store import BDDVectorStoreConnection
-import openlit
 from langchain.chains import LLMChain
 from .sql_connection import SQLConnection
 from .vector_store import VectorStoreConnection
@@ -87,7 +86,7 @@ class RAGBot:
     
     def initLLMModel(self):
         if(self.llm is None):
-            self.llm=OllamaLLM(model=self.model_name,num_thread=13,temperature=0.3,num_ctx=6144,keep_alive=-1)
+            self.llm=OllamaLLM(model=self.model_name,num_thread=14,temperature=0.3,num_ctx=6144,keep_alive=-1,num_gpu=0)
        
     def createFuntionalChain(self):
         self.initLLMModel()        
@@ -108,7 +107,7 @@ class RAGBot:
         qa_prompt = ChatPromptTemplate.from_messages(
             [
                  ("system", self.api_prompt),
-                ("user", "{context}. Create API Test cases for: \"{input}\""),
+                ("user", "{context}. Create Feature Files for: \"{input}\""),
             ]
         )
         try:
@@ -141,13 +140,13 @@ class RAGBot:
         self.fetchPromptAndModel(request.testCaseType)
         if(request.testCaseType == TestCaseType.Functional):
             docs,sourceUrls=self.helpVstoreConnection.findRelatedDocs(request.question,self.fetch_k)
-            for doc in docs:
-               print(f"FUNC DOC FETCHED  :  {doc}\n\n") 
             return sourceUrls,self.functionalChain.astream({"context":docs,"input":request.question})
         if(request.testCaseType == TestCaseType.API):
             self.request_logger.info(f"Request Token Count: {self.estimate_tokens(self.api_prompt, request)}")
-            return [],self.apiChain.astream({"context":[],"input":request.question})
+            docs,sourceFiles=self.bddVstoreConnection.findRelatedDocs(request.question,self.fetch_k)
+            return sourceFiles,self.apiChain.astream({"context":docs,"input":request.question})
+            #return [],self.apiChain.astream({"context":[],"input":request.question})
         if(request.testCaseType == TestCaseType.UI):
-            docs,sourceUrls=self.bddVstoreConnection.findRelatedDocs(request.question,self.fetch_k)
-            return [],self.uiChain.astream({"context":[],"input":request.question})
+            #docs,sourceFiles=self.bddVstoreConnection.findRelatedDocs(request.question,self.fetch_k)
+            return sourceFiles,self.uiChain.astream({"context":[],"input":request.question})
         return [],[]
