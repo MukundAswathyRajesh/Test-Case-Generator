@@ -19,7 +19,7 @@ export class ScenarioService {
   type$= this.typeObs.asObservable();
 
   messages:ChatMessage[]=[];
-
+  sources:string[]=[];
   family:string="";
   area:string="";
   processInput(ac: string, context?: string): any {

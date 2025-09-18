@@ -8,45 +8,63 @@ import sys
 from langchain_core.documents import Document
 
 from langchain_ollama import OllamaEmbeddings
-from langchain_community.vectorstores import FAISS
+from langchain_chroma import Chroma # FAISS
 from langchain_community.docstore.in_memory import InMemoryDocstore
 import faiss
-# sys.path.append('./ChatbotSample/TCAssistant/tcassistant-api/RAG')
 
-from .sql_connection import SQLConnection
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, '..'))
+sys.path.append(PROJECT_ROOT)
+from services.databaseServices.sourceManagement import SourceDBManagement
+from services.databaseServices.areasManagement import AreaDBManagement
+from services.databaseServices.indexManagement import IndexDBManagement
+
+from services.databaseServices.bDDRepoManagement import BDDRepoDBManagement
+from services.databaseServices.chunkManagement import ChunkDBManagement
+from shared.metadata_enums import Platforms
 
 class BDDVectorStoreConnection:
-    persist_directory="faiss_index_BDD"
+    persist_directory = "../vectorstore"
+
+    # urlDirectoryPath="urlList.txt"
+    sourceId = 2
     vectorstore=None
+    chunkConnection=None
     sqlConnection=None
     repoSqlConnection=None    
+    indexDBConnection=None
+    areaDBConnection=None
     fileCount=0
     chunkCount=0
     fileCount1=0
 
     def __init__(self):
+
+        self.chunkConnection=ChunkDBManagement()
+        self.repoSqlConnection=BDDRepoDBManagement()
+        self.indexDBConnection = IndexDBManagement()  
+        self.areaDBConnection=AreaDBManagement() 
+        self.sourceDBConnection=SourceDBManagement() 
         self.getVStore()
-        self.sqlConnection=SQLConnection('bdd')
-        self.repoSqlConnection=SQLConnection('bdd-repos')
         
-    def create_vstore(self):        
-        embeddings = OllamaEmbeddings(model="nomic-embed-text")
-        if(not self.vectorstore):            
-            faiss_index = faiss.IndexFlatIP(len(embeddings.embed_documents('XXX')[0]))  # Inner product for cosine similarity
-            self.vectorstore=FAISS(index=faiss_index, embedding_function=embeddings, docstore=InMemoryDocstore(),index_to_docstore_id={})
-        self.vectorstore.save_local(self.persist_directory) 
-    
-    def load_vstore(self):
+    def getVStore(self):        
         embeddings = OllamaEmbeddings(model="nomic-embed-text") 
-        self.vectorstore = FAISS.load_local(
-            self.persist_directory, embeddings, allow_dangerous_deserialization=True
-            )
-        
-    def getVStore(self):
-        if os.path.isdir(self.persist_directory):
-            self.load_vstore()
-        else:
-            self.create_vstore()
+        self.vectorstore = Chroma(
+            persist_directory=self.persist_directory,
+            embedding_function=embeddings,
+            collection_name="SOTI"  # Should match the one used when saving
+        )
+        self.clean_vstore()
+
+    def clean_vstore(self):
+        print("Deleting Existing entries for the source.")
+        ids = self.indexDBConnection.get_ids_by_source(self.sourceId)
+        if ids:
+            self.vectorstore.delete(ids=[f"{self.sourceId}.{id}" for id in ids] )
+            self.chunkConnection.clearTable(self.sourceId)
+            self.indexDBConnection.delete_ids_by_source(self.sourceId)
+        print("Deleted all existing entries")
 
     def findRelatedDocs(self,question,k):
         similardocs=self.vectorstore.similarity_search_with_score(question,k=k)
@@ -57,16 +75,33 @@ class BDDVectorStoreConnection:
             sourceUrls.append(doc[0].metadata["source"])
             docs.append(Document(page_content=self.sqlConnection.getText(doc[0].metadata["doc_id"]),metadata=doc[0].metadata))
         return docs, sourceUrls
+    
+    def findPlatform(self,filePath:str):
+        for platform in Platforms:
+            if(platform.value in filePath):
+                return platform
             
     def add_scenario_chunk(self,filePath,scenarioChunks:dict):
         for scenario in scenarioChunks.keys():
-            self.chunkCount+=1
-            doc_id=self.sqlConnection.addText(scenarioChunks[scenario])
-            self.vectorstore.add_texts(texts=[scenario],metadatas=[{"source": filePath, "doc_id": doc_id}])
+            self.chunkCount+=1             
+            id = self.chunkConnection.addChunk(scenarioChunks[scenario][0],self.sourceId)
+            doc_id= f"{self.sourceId}.{id}"
+            area_id=self.areaDBConnection.get_set_id(scenarioChunks[scenario][2])
+            try:
+                platform_id=Platforms[scenarioChunks[scenario][1].capitalize()].value
+            except KeyError:
+                platform_id=Platforms.Common.value
+            self.indexDBConnection.add_index(
+                chunk_id=id,
+                platform_id=platform_id ,
+                area_id= area_id,
+                source_id=self.sourceId
+            )
+            self.vectorstore.add_texts(texts=[scenario],metadatas=[{"source": filePath,'sourceType':self.sourceId,'area':area_id,'platform':platform_id,'chunkId':id}],ids=[doc_id])
 
-    def clone_repo(self,repo_url, repo_name, failed_repos):
+    def clone_repo(self,repo_url, repo_name,rootPath, failed_repos):
         clone_url = f'{repo_url}'
-        repo_path = os.path.join('C:\\Users\\atjohn\\source\\repos\\', repo_name)
+        repo_path = os.path.join(f'{rootPath}\\', repo_name)
         try:
             print(f"Cloning repository: {repo_name}")
             if not os.path.exists(repo_path):
@@ -87,6 +122,8 @@ class BDDVectorStoreConnection:
         currentChunk=''
         scenarioChunks={}
         isIntro=True
+        platform=''
+        area=''
         try:
             with open(file_path, 'r') as file:
                 for line in file:
@@ -99,6 +136,11 @@ class BDDVectorStoreConnection:
                             isIntro=True
                         if(line.startswith('@AfterUpgrade')):
                             isIntro=False
+                    
+                    if line.startswith('@Platform'):
+                            platform=line.removeprefix('@Platform-')
+                    if line.startswith('@Component'):
+                            area=line.removeprefix('@Component-')
 
                     #Handling scenario titles and scenario seperations
                     if line.startswith(("Scenario:", "Scenario Outline:")) and not isIntro:
@@ -107,7 +149,7 @@ class BDDVectorStoreConnection:
                             scenarioChunkTitle+=scenarioTitle
                             scenarioChunkTitle+='\n'
                         else:
-                            scenarioChunks[f"{featureTitle}\n{scenarioChunkTitle}"]=f"{intro}\n{currentChunk}"
+                            scenarioChunks[f"{featureTitle}\n{scenarioChunkTitle}"]=(f"{intro}\n{currentChunk}",platform,area)
                             scenarioChunkTitle=scenarioTitle
                             currentChunk=currentScenario
                         scenarioTitle=line
@@ -129,7 +171,8 @@ class BDDVectorStoreConnection:
                     #Commented Feature
                     elif re.search("^#(#| )*Feature:",line):
                         return {}
-                scenarioChunks[f"{featureTitle}\n{scenarioChunkTitle}"]=f"{intro}\n{currentChunk}"
+                print(platform,area)
+                scenarioChunks[f"{featureTitle}\n{scenarioChunkTitle}"]=(f"{intro}\n{currentChunk}",platform,area)
                             
         except FileNotFoundError:
             print(f"The file at {file_path} was not found.")
@@ -140,12 +183,10 @@ class BDDVectorStoreConnection:
 
     def find_and_add_to_vectorstore(self,repo_path):
         processed_files = set()  
-
         for root, dirs, files in os.walk(repo_path):
             for file in files:
                 if file.endswith("feature"):
                     file_path = os.path.join(root, file)
-                    
                     # Skip if file has already been processed
                     if file_path in processed_files:
                         continue
@@ -157,7 +198,8 @@ class BDDVectorStoreConnection:
                         processed_files.add(file_path)
                     except UnicodeDecodeError:
                         print(f"UnicodeDecodeError: Unable to read {file_path}")
-        self.vectorstore.save_local(self.persist_directory) 
+        # self.clean_vstore()
+        # self.chunkConnection.finalizeUpdate()
 
     def authenticate_ghe(self,username, password, base_url):
         """Authenticate GitHub Enterprise with the provided username and password."""
@@ -171,9 +213,9 @@ class BDDVectorStoreConnection:
             
             if response.status_code == 200:
                 print("Successfully authenticated to GitHub Enterprise.")
+                return
             else:
                 response.raise_for_status()  # This will raise an HTTPError for bad responses
-            return
         except requests.exceptions.HTTPError as errh:
             print(f"HTTP Error: {errh}")
             print("Wrong username or password.")
@@ -227,12 +269,12 @@ class BDDVectorStoreConnection:
                 repo['name'] for repo in repoDetails
             ]            
             for repo in repos:
-                self.repoSqlConnection.addText(repo)
+                self.repoSqlConnection.add_repo(repo)
         else:
-            repos=self.repoSqlConnection.getAll()
+            repos=self.repoSqlConnection.get_repos()
         return repos
 
-    def save_bdds_to_vectorstore(self):
+    def save_bdds_to_vectorstore(self,rootPath):
         cloneRepos = input("\nDo you want to Clone/Update Repos from GHE (y/n) (Default: n)").strip() in ['Y','y',"Yes","YES","yes"]
         ghe_url = "https://ghe.soti.net"
         username = input("Enter your GitHub Enterprise username: ")
@@ -249,27 +291,32 @@ class BDDVectorStoreConnection:
             # Cloning each Repo            
             if(cloneRepos):
                 repo_url = f'{ghe_url}/{owner}/{repo_name}'
-                self.clone_repo(repo_url, repo_name, failed_repos)
-            self.find_and_add_to_vectorstore('C:\\Users\\atjohn\\source\\repos\\'+repo_name)
+                self.clone_repo(repo_url, repo_name, rootPath, failed_repos)
+            self.find_and_add_to_vectorstore(rootPath+repo_name)
         print(f"Active Feature Count={self.fileCount}, Chunk Count={self.chunkCount}, File Count= {self.fileCount1}")
 
 
-## Main execution ##
-##Addition to this vector store is done using save_bdds_to_vectorstore() method, which can accessible only by manually calling as shown below.
-# print("""
-# **********************************************************************************************************
-#     Feature File Vector DB creation tool
-# **********************************************************************************************************
+# Main execution ##
+#Addition to this vector store is done using save_bdds_to_vectorstore() method, which can accessible only by manually calling as shown below.
+print("""
+**********************************************************************************************************
+    Feature File Vector DB creation tool
+**********************************************************************************************************
 
-# Pre-requisites for the program:
-# 1. You should have internet access with SOTI VPN connected.
-# 2. You should run the program in the root folder of MobiControlBackend Repo.
-# 3. MobiControlBackend Repo should have the latest code. (For updated results)
-# 4. For other nuget repos, either you should NOT have the cloned repository, or should have the latest code.
+Pre-requisites for the program:
+1. You should have internet access with SOTI VPN connected.
+2. You should run the program in the root folder of MobiControlBackend Repo.
+3. MobiControlBackend Repo should have the latest code. (For updated results)
+4. For other nuget repos, either you should NOT have the cloned repository, or should have the latest code.
       
-# ***********************************************************************************************************
+***********************************************************************************************************
       
-# """)
-
-# bddvsConnection=BDDVectorStoreConnection()
-# bddvsConnection.save_bdds_to_vectorstore()
+""")
+pattern = r"^[a-zA-Z]:\\(?:[^\\/:*?\"<>|\r\n]+\\)*([^\\/:*?\"<>|\r\n]+)?\\?$"
+rootPath = input("Enter the Parent Folder path for your MobiControlBackend Code. (Eg: C:\\Users\\usera\\source\\repos) : ")
+while not re.fullmatch(pattern, rootPath):
+    rootPath =input("Incorrect format. Please enter the path in the format X:\\XXX\\XXX (Eg: C:\\Users\\usera\\source\\repos) : ")
+if not rootPath.endswith('\\'):
+    rootPath = rootPath + '\\'
+bddvsConnection=BDDVectorStoreConnection()
+bddvsConnection.save_bdds_to_vectorstore(rootPath)

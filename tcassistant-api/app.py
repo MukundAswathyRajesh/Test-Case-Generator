@@ -1,8 +1,9 @@
 from fastapi.middleware.cors import CORSMiddleware
 from apidocs.chat import generateAnswer, UserQuestion
 from fastapi.responses import HTMLResponse
+from apidocs.fields import getAreasfromDB, getPlatformsfromEnum, getSourcesfromDB
 from apidocs.welcome import getWelcome
-from RAG.rag import RAGBot
+from services.ragServices.rag import RAGBot
 from singleton import singleton
 from fastapi import FastAPI
 
@@ -30,6 +31,18 @@ async def answer(item: UserQuestion):
 @app.options("/generate")
 async def answerOptions(item: UserQuestion):
     return {"message": "Success"}
+
+@app.get("/areas")
+def getAreas():
+    return getAreasfromDB()
+
+@app.get("/platforms")
+def getPlatforms():
+    return getPlatformsfromEnum()
+
+@app.get("/sources")
+def getPlatforms():
+    return getSourcesfromDB()
 
 @app.put("/revise")
 def welcome():

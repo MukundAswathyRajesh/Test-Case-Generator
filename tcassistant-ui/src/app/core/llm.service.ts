@@ -1,12 +1,14 @@
 import { Injectable } from '@angular/core';
 import { map, Observable, of, tap } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class LlmService {
-  readonly api_root = 'http://10.40.36.150:8000/';
+  // readonly api_root = 'http://10.40.36.150:8000/';
+  readonly api_root = environment.api_root;
   abortController: AbortController | null;
   constructor(private http: HttpClient) {   
     this.abortController = null; 
@@ -14,7 +16,13 @@ export class LlmService {
 
   generateScenarios(ac: string, family: string,area:string, type:string): Observable<any> {
     this.abortController = new AbortController();
-    const body = { question:ac,testCaseType:type,area:area,family:family};
+    var sourceIds:string[]=[]
+    if(type=='api')
+      sourceIds=['BDD-Feature-Files']
+    else if (type=='functional')
+      sourceIds=['MC-Documentation']
+      // var sourceIds='BDD-Feature-Files'
+    const body = { question:ac,testCaseType:type,area:area,platform:family,sources:sourceIds};      
     return this.getStreamPost(this.api_root+'generate', body);
     
   }

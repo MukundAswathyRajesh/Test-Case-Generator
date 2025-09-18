@@ -6,13 +6,13 @@ export const TC_TYPES = {
 	  value:'functional',
 	  welcomeText:'Hello! I\'m MC Test case Assistant. Please provide your Acceptance criteria to generate test scenarios.'
     },
-    ui:{
-      icon: 'fas fa-paint-brush',
-      name: 'UI Test Case',
-      description: 'MobiControl WebConsole UI test cases. (Coming Soon)',
-	  value:'ui',
-	  welcomeText:'Hello! I\'m MC UI Test Case Assistant. Please provide your UI specifications and Figma File to generate test scenarios.'
-    },
+    // ui:{
+    //   icon: 'fas fa-paint-brush',
+    //   name: 'UI Test Case',
+    //   description: 'MobiControl WebConsole UI test cases. (Coming Soon)',
+	  // value:'ui',
+	  // welcomeText:'Hello! I\'m MC UI Test Case Assistant. Please provide your UI specifications and Figma File to generate test scenarios.'
+    // },
     api:{
       icon: 'fas fa-code',
       name: 'API Test Case',

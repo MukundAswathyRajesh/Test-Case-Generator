@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
+import { Observable } from 'rxjs';
 import { ScenarioService } from 'src/app/core/scenario.service';
+import { SourceService } from 'src/app/core/source.service';
 import { StorageService } from 'src/app/core/storage.service';
 import {TC_TYPES} from 'src/app/shared/constants';
 
@@ -10,13 +12,28 @@ import {TC_TYPES} from 'src/app/shared/constants';
 })
 export class ScenarioSidebarComponent {
   tcTypes=TC_TYPES;
-  areas=["Policies-App","Policies-Compliance","Policies-Enrollment","Others"];
-  families=["Android","Apple","Windows","macOS","Linux","ChromeOS"];
-  
-  selectedType: string = 'functional';
-
-  constructor(private scenarioService: ScenarioService) { }
-
+  // areas=["Policies-App","Policies-Compliance","Policies-Enrollment","Others"];
+  // families=["Android","Apple","Windows","macOS","Linux","ChromeOS"];
+  areas$ :Observable<any>;
+  platforms$:Observable<any>;
+  sources$:Observable<any>;
+  selectedType: string = 'api';
+  isDisabled=true;
+  constructor(private scenarioService: ScenarioService,private sourceService:SourceService) { 
+    
+    this.areas$=this.sourceService.fetchAreas();
+    this.platforms$=this.sourceService.fetchPlatforms();
+    this.sources$=this.sourceService.fetchSources();
+  }
+  selectedCheckboxes: string[] = [];
+  toggleCheckbox(source: string, event: Event) {
+    const checked = (event.target as HTMLInputElement).checked;
+    if (checked) {
+      this.selectedCheckboxes.push(source);
+    } else {
+      this.selectedCheckboxes = this.selectedCheckboxes.filter(id => id !== source);
+    }
+  }
   ngOnInit(): void {
     // this.getSavedScenarios();
   }

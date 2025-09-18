@@ -1,8 +1,8 @@
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel, Field
 from langchain_core.exceptions import OutputParserException
+from services.databaseServices.sourceManagement import SourceDBManagement
 from singleton import singleton
-from models.models import UserQuestion
+from models.models import UserQuestion, UserRequest
 
 
 def GenerateURLText(urls):
@@ -20,7 +20,19 @@ def generateAnswer(item: UserQuestion):
             return {'message': 'Invalid Test Case Type.'}, 400            
         if not item.question:
             return {'message': 'Question is required.'}, 400
-        sourceUrls , docStream= singleton.rag.answerQuestion(item)
+        if not item.sources:
+            return {'message':'Atleast 1 source is required.'}
+        
+        sourceDBManager=SourceDBManagement()
+        sourceCheckResult=sourceDBManager.check_source_list(item.sources)
+        if(not sourceCheckResult[0]):
+            return {"message":sourceCheckResult[1]}
+        userRequestObject=UserRequest(item)
+        if not userRequestObject.areaId:
+            return {'message':'Invalid Area ID.'}
+        if not userRequestObject.sourceIds:
+            return {'message':'Invalid Source ID.'}
+        sourceUrls , docStream= singleton.rag.answerQuestion(userRequestObject)
         if not hasattr(docStream, "__aiter__"):
             return {"error": "LLM Failed to generate response."}, 500
         async def generate():
@@ -36,6 +48,5 @@ def generateAnswer(item: UserQuestion):
             "Content-Type": "text/event-stream","Cache-Control": "no-cache","Connection": "keep-alive",
             }
         return StreamingResponse(generate(), headers=headers, media_type="text/event-stream")
-
     except Exception as e:
         return {"error": str(e)}, 500

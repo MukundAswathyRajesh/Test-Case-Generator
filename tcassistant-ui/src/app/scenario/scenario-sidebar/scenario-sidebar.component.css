@@ -3,6 +3,7 @@
     padding: 20px;
     height: 100%;
     width: 100%;
+    overflow-y:auto;
   }
   
   .card {
@@ -15,6 +16,7 @@
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     padding: 24px;
     height:100%;
+    overflow-y:auto;
   }
   
   .agent-list{
@@ -88,9 +90,18 @@
   }
 
   
-  .dropdown {
+  .dropdown, .checkbox-list {
     margin-top: 24px;
   }
+
+  input[type="checkbox"] {
+    transform: scale(2); /* increase 1.5x */
+    margin: 0.5rem;  /* optional spacing */
+  }
+  .disabled-section {
+  opacity: 0.5;         /* reduce opacity for all children */
+  pointer-events: none;  /* disable all interactions */
+}
 
   label {
     display: block;

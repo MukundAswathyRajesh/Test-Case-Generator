@@ -1,4 +1,5 @@
 export const environment = {
   appVersion: require('../../package.json').version + '-dev',
-  production: false
+  production: false,
+  api_root:'http://localhost:8000/'
 };

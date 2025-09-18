@@ -1,56 +1,44 @@
 <div class="sidebar">
-    <div class="card">
-        
-        <h2 class="text-xl font-semibold mb-4 text-gray-800">Test Case Types</h2>
-      <div class="tcType-list">
-        <!-- Planner Agent -->
-        
-<div *ngFor="let tcType of values" class="tcType-card" 
-             (click)="selectType(tcType.value)" [class.selected]="selectedType === tcType.value">
-     <div class="tcType-icon">
-     <i class="{{ tcType.icon }}"></i>
-     </div>
-     <div class="tcType-info">
-     <h3>{{ tcType.name }}</h3>
-     <p>{{ tcType.description }}</p>
-     </div>
-     </div>
-    
-     <div class="dropdown">
+  <div class="card">
+
+    <h2 class="text-xl font-semibold mb-4 text-gray-800">Test Case Types</h2>
+    <div class="tcType-list">
+      <!-- Planner Agent -->
+
+      <div *ngFor="let tcType of values" class="tcType-card" (click)="selectType(tcType.value)"
+        [class.selected]="selectedType === tcType.value">
+        <div class="tcType-icon">
+          <i class="{{ tcType.icon }}"></i>
+        </div>
+        <div class="tcType-info">
+          <h3>{{ tcType.name }}</h3>
+          <p>{{ tcType.description }}</p>
+        </div>
+      </div>
+
+    </div>
+    <div class="dropdown">
       <label for="Area">Area</label>
       <select id="area" (change)="setArea($event)">
-        <option *ngFor="let area of areas" value="area">{{area}}</option>
+        <option *ngFor="let area of areas$ | async" value="{{area}}">{{area}}</option>
       </select>
     </div>
     <div class="dropdown">
       <label for="family">Family</label>
-      <select id="family"  (change)="setFamily($event)">
-        <option *ngFor="let family of families" value="family">{{family}}</option>
+      <select id="family" (change)="setFamily($event)">
+        <option *ngFor="let family of platforms$ | async" value="{{family}}">{{family}}</option>
       </select>
     </div>
-      </div>
-      <!-- <div class="card">
-        <div class="agent-card planner-agent">
-          <h2>Quick Actions</h2>
-          <div class="quick-actions">
-            <button class="action-btn plan-trip">
-              <i class="fas fa-plane"></i>
-              <span>Plan Trip</span>
-            </button>
-            <button class="action-btn research">
-              <i class="fas fa-book"></i>
-              <span>Research</span>
-            </button>
-            <button class="action-btn create-video">
-              <i class="fas fa-video"></i>
-              <span>Create Video</span>
-            </button>
-            <button class="action-btn analyze-data">
-              <i class="fas fa-file-csv"></i>
-              <span>Analyze Data</span>
-            </button>
-          </div>
+      <div class="checkbox-list disabled-section">
+        <label for="family">Sources</label>
+
+        <div *ngFor="let source of sources$ | async">
+          <label>
+            <input type="checkbox" [value]="source" (change)="toggleCheckbox(source, $event)"
+              [checked]="selectedCheckboxes.includes(source)" />
+            {{ source }}
+          </label>
         </div>
-      </div> -->
-    </div>
+      </div>
   </div>
+</div>

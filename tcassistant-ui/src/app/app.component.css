@@ -80,6 +80,7 @@ header {
   display: flex;
   flex-direction: column;
   gap: 24px;
+    overflow-y:auto;
 }
 
 .main-content {
