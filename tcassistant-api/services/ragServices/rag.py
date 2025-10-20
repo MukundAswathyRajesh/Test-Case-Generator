@@ -106,7 +106,7 @@ class RAGBot:
         qa_prompt = ChatPromptTemplate.from_messages(
             [
                  ("system", self.api_prompt),
-                ("user", "{context}. Create Feature Files for: \"{input}\""),
+                ("user", "Create Feature Files for: \"{input}\""),
             ]
         )
         try:

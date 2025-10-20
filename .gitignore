@@ -44,3 +44,5 @@ Thumbs.db
 tcassistant-api/*.db
 tcassistant-api/DB/
 tcassistant-api/.venv/
+tcassistant-api/vectorstore/
+tcassistant-api/vectorstoreScripts/Databases/

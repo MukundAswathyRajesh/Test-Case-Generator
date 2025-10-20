@@ -25,6 +25,8 @@ class AreaDBManagement:
         return result.get("area_name") if result else None
     
     def get_id_by_area(self,area_name:str) -> int | None:
+        if not area_name:
+            return 0
         areaId=self.database_helper.fetch_by_filter('id',"area_name=?",(area_name,))
         return areaId[0].get("id") if areaId else None
 

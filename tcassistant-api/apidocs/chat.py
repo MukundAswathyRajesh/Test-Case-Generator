@@ -28,7 +28,7 @@ def generateAnswer(item: UserQuestion):
         if(not sourceCheckResult[0]):
             return {"message":sourceCheckResult[1]}
         userRequestObject=UserRequest(item)
-        if not userRequestObject.areaId:
+        if userRequestObject.areaId is None:
             return {'message':'Invalid Area ID.'}
         if not userRequestObject.sourceIds:
             return {'message':'Invalid Source ID.'}
