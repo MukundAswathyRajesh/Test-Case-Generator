@@ -85,7 +85,7 @@ class RAGBot:
     
     def initLLMModel(self):
         if(self.llm is None):
-            self.llm=OllamaLLM(model=self.model_name,num_thread=14,temperature=0.3,num_ctx=6144,keep_alive=-1,num_gpu=1)
+            self.llm=OllamaLLM(model=self.model_name,num_thread=14,temperature=0.3,num_ctx=6144,keep_alive=-1,num_gpu=0)
        
     def createFuntionalChain(self):
         self.initLLMModel()        
@@ -106,7 +106,7 @@ class RAGBot:
         qa_prompt = ChatPromptTemplate.from_messages(
             [
                  ("system", self.api_prompt),
-                ("user", "Create Feature Files for: \"{input}\""),
+                ("user", "Area OverView:\n{areaOverview}\n\nContext:\n[Documentation Context]\n{doccontext}\n\n[Feature Files Context]\n{bddcontext}\n\nCreate Feature Files for the following input: \"{input}\""),
             ]
         )
         try:
@@ -129,10 +129,13 @@ class RAGBot:
             print("Exception Occured")
         print("UI Chain created with Model",self.model_name)
 
-    def estimate_tokens(self,prompt,request):
+    def estimate_tokens(self,prompt,request,docs):
         encoding = tiktoken.get_encoding("gpt2")        
-        tokens = encoding.encode(prompt + request.question)
+        tokens = encoding.encode(f"{prompt}{request.question}{docs}")
         return len(tokens)
+    
+    def get_string_from_docs(self,docs):
+        return " ".join([doc.page_content for doc in docs])
         
     def answerQuestion(self,request : UserRequest):        
         self.request_logger.info(f"CHAT API Request: {request.testCaseType.value} {request.question}")
@@ -141,11 +144,19 @@ class RAGBot:
             docs,sourceUrls=self.vStoreConnection.findRelatedDocs(request,self.fetch_k)
             return sourceUrls,self.functionalChain.astream({"context":docs,"input":request.question})
         if(request.testCaseType == TestCaseType.API):
-            self.request_logger.info(f"Request Token Count: {self.estimate_tokens(self.api_prompt, request)}")
-            docs,sourceFiles=self.vStoreConnection.findRelatedDocs(request,self.fetch_k)
-            return sourceFiles,self.apiChain.astream({"context":docs,"input":request.question})
+            bdddocs,bddsourceFiles=self.vStoreConnection.findRelatedFeatureFiles(request,self.fetch_k)
+            mcdocs,mcsourceFiles=self.vStoreConnection.findRelatedDocContext(request,self.fetch_k)
+            areaOverview=self.vStoreConnection.findAreaOverview(request.areaId)
+            self.request_logger.info(f"Request Token Count: {self.estimate_tokens(self.api_prompt+areaOverview, request,[bdddocs,mcdocs])}")
+            print(f"Request Token Count: {self.estimate_tokens(self.api_prompt+areaOverview, request,[bdddocs,mcdocs])}")
+            print(self.api_prompt)
+            print(areaOverview)
+            print(bdddocs)
+            print(mcdocs)
+            print(request.question)
+            return bddsourceFiles+mcsourceFiles,self.apiChain.astream({"areaOverview":areaOverview,"doccontext":self.get_string_from_docs(mcdocs),"bddcontext":self.get_string_from_docs(bdddocs),"input":request.question})
             #return [],self.apiChain.astream({"context":[],"input":request.question})
         if(request.testCaseType == TestCaseType.UI):
             #docs,sourceFiles=self.bddVstoreConnection.findRelatedDocs(request,self.fetch_k)
-            return sourceFiles,self.uiChain.astream({"context":[],"input":request.question})
+            return [],self.uiChain.astream({"context":[],"input":request.question})
         return [],[]

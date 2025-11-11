@@ -48,7 +48,3 @@ Reuse steps logically to reduce duplication and flakiness.
 Clarity:
 Steps must be self-descriptive and free of technical implementation details.
 
-Context:
-{context}
-
-Input: 

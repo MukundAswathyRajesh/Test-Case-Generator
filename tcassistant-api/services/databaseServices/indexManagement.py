@@ -1,3 +1,4 @@
+from typing import Any, Tuple
 from database.database_helper import DatabaseHelper
 
 class IndexDBManagement:
@@ -16,9 +17,35 @@ class IndexDBManagement:
         if not rows:
             return []
         return [row["id"] for row in rows]
+    
+    def get_ids_by_filter(self, where_clause: str = '', params: Tuple[Any, ...] = ()) -> list[int]:
+        rows = self.database_helper.fetch_by_filter(
+            columns_str='id',
+            where_clause=where_clause,
+            params=params
+        )
+        if not rows:
+            return []
+        return [row["id"] for row in rows]
+    
+    def get_chunkid_by_filter(self, where_clause: str = '', params: Tuple[Any, ...] = ()) -> list[int]:
+        rows = self.database_helper.fetch_by_filter(
+            columns_str='chunk_id',
+            where_clause=where_clause,
+            params=params
+        )
+        if not rows:
+            return 0
+        return rows[0]["chunk_id"]
 
     def delete_ids_by_source(self, source_id: int) -> bool:
         return self.database_helper.delete(
             where_clause='source_id=?',
             params=(source_id,)
+        )
+    
+    def delete_ids_by_filter(self, where_clause: str = '', params: Tuple[Any, ...] = ()) -> bool:
+        return self.database_helper.delete(
+            where_clause=where_clause,
+            params=params
         )

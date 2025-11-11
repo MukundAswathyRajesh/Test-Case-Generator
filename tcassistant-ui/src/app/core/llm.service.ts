@@ -18,7 +18,7 @@ export class LlmService {
     this.abortController = new AbortController();
     var sourceIds:string[]=[]
     if(type=='api')
-      sourceIds=['BDD-Feature-Files']
+      sourceIds=['BDD-Feature-Files','MC-Documentation']
     else if (type=='functional')
       sourceIds=['MC-Documentation']
       // var sourceIds='BDD-Feature-Files'
