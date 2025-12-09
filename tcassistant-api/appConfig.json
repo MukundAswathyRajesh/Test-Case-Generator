@@ -2,8 +2,10 @@
 "promptPaths":{
 	"functional":"prompts/funcPrompt.txt",
 	"api":"prompts/bddPrompt.txt",
-	"ui":"prompts/bddPrompt.txt"
+	"ui":"prompts/bddPrompt.txt",
+	"inputSummary":"prompts/inputSummarizerPrompt.txt",
+	"scenario":"prompts/scenarioPrompt.txt"
 },
 "model":"gemma3:4b",
-"fetch_k":3
+"fetch_k":10
 }

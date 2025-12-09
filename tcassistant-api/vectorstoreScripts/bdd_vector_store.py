@@ -181,9 +181,9 @@ class BDDVectorStoreConnection:
         return scenarioChunks
 
 
-    def find_and_add_to_vectorstore(self,repo_path):
+    def find_and_add_to_vectorstore(self,root_path,repo_path):
         processed_files = set()  
-        for root, dirs, files in os.walk(repo_path):
+        for root, dirs, files in os.walk(root_path+repo_path):
             for file in files:
                 if file.endswith("feature"):
                     file_path = os.path.join(root, file)
@@ -194,7 +194,8 @@ class BDDVectorStoreConnection:
                         print(f"Found: File: {file_path}, File Name: {file} Files Processed = ({self.fileCount1}/3018)")
                         self.fileCount1+=1
                         scenario_chunks=self.find_scenario_chunks(file_path)
-                        self.add_scenario_chunk(file_path,scenario_chunks)
+                        relative_file_path= file_path.removeprefix(root_path)
+                        self.add_scenario_chunk(relative_file_path,scenario_chunks)
                         processed_files.add(file_path)
                     except UnicodeDecodeError:
                         print(f"UnicodeDecodeError: Unable to read {file_path}")
@@ -267,7 +268,8 @@ class BDDVectorStoreConnection:
             repoDetails = self.get_repos(username, password, owner, base_url, is_org=True)            
             repos = [
                 repo['name'] for repo in repoDetails
-            ]            
+            ] 
+            self.repoSqlConnection.clear_repos()           
             for repo in repos:
                 self.repoSqlConnection.add_repo(repo)
         else:
@@ -276,14 +278,16 @@ class BDDVectorStoreConnection:
 
     def save_bdds_to_vectorstore(self,rootPath):
         cloneRepos = input("\nDo you want to Clone/Update Repos from GHE (y/n) (Default: n)").strip() in ['Y','y',"Yes","YES","yes"]
+        username=""
+        password=""
         ghe_url = "https://ghe.soti.net"
-        username = input("Enter your GitHub Enterprise username: ")
-        password = getpass.getpass("Enter your GitHub Enterprise password: ")
         owner = "MobiControl"
 
         if(cloneRepos):
+            username = input("Enter your GitHub Enterprise username: ")
+            password = getpass.getpass("Enter your GitHub Enterprise password: ")
             self.authenticate_ghe(username, password, ghe_url)
-        # Finding all repos
+            # Finding all repos
         matching_repos = self.get_matching_repositories(username, password, ghe_url, owner,cloneRepos)
         failed_repos=[] 
 
@@ -292,7 +296,7 @@ class BDDVectorStoreConnection:
             if(cloneRepos):
                 repo_url = f'{ghe_url}/{owner}/{repo_name}'
                 self.clone_repo(repo_url, repo_name, rootPath, failed_repos)
-            self.find_and_add_to_vectorstore(rootPath+repo_name)
+            self.find_and_add_to_vectorstore(rootPath,repo_name)
         print(f"Active Feature Count={self.fileCount}, Chunk Count={self.chunkCount}, File Count= {self.fileCount1}")
 
 
@@ -305,6 +309,7 @@ print("""
 
 Pre-requisites for the program:
 1. You should have internet access with SOTI VPN connected.
+2. You should have access to GHE Repos.
 2. You should run the program in the root folder of MobiControlBackend Repo.
 3. MobiControlBackend Repo should have the latest code. (For updated results)
 4. For other nuget repos, either you should NOT have the cloned repository, or should have the latest code.

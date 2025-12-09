@@ -12,7 +12,7 @@ class TestCaseType(str,Enum):
 class UserQuestion(BaseModel):
     platform: str = Field(default="",examples=["Windows","Android","Apple","Linux","ChromeOS","Common"])
     testCaseType: TestCaseType = Field(default=TestCaseType.Functional,examples=[TestCaseType.Functional,TestCaseType.API,TestCaseType.UI])
-    area: str=Field(default="",examples=["Profiles","Policies"])
+    area: str=Field(default="All Areas",examples=["Profiles","Policies"])
     sources:list=Field(default=[])
     question: str = Field(examples=["Create a test case for device group creation."])
 
@@ -30,5 +30,5 @@ class UserRequest():
         self.sourceIds=SourceDBManagement().get_source_ids(question.sources)
         try:     
             self.platform=Platforms[question.platform.capitalize()]
-        except ValueError:
+        except:
             self.platform=Platforms.Common

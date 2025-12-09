@@ -1,0 +1,18 @@
+<div class="message-content" [ngClass]="messageClass">
+  <div *ngFor="let part of parsedContent; let i = index">
+    <!-- Regular text content -->
+    <p *ngIf="part.type === 'text'" class="message-text" [innerHtml]="getHtmlText(part.content)"></p>
+    
+    <!-- Code block with copy button -->
+    <div *ngIf="part.type === 'code'" class="code-block-container">
+      <div class="code-header">
+        <span class="code-label">Code</span>
+        <button class="copy-button" (click)="copyCode(part.content, i)">
+          <i class="fas" [ngClass]="copiedIndex === i ? 'fa-check' : 'fa-copy'"></i>
+          <span>{{ copiedIndex === i ? 'Copied!' : 'Copy' }}</span>
+        </button>
+      </div>
+      <pre class="code-content"><code>{{ part.content }}</code></pre>
+    </div>
+  </div>
+</div>

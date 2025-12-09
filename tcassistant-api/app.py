@@ -26,7 +26,7 @@ def welcome():
 
 @app.post("/generate")
 async def answer(item: UserQuestion):
-    return generateAnswer(item)
+    return await generateAnswer(item)
     
 @app.options("/generate")
 async def answerOptions(item: UserQuestion):

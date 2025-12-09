@@ -15,7 +15,7 @@ export class ScenarioService {
   private progressObs = new BehaviorSubject<boolean>(false);
   progress$= this.progressObs.asObservable();
   
-  private typeObs = new BehaviorSubject<string>("functional");
+  private typeObs = new BehaviorSubject<string>("api");
   type$= this.typeObs.asObservable();
 
   messages:ChatMessage[]=[];
@@ -41,7 +41,6 @@ async requestScenarioGeneration(
         this.progressObs.next(true);
         const scenarioStream = this.llmService.generateScenarios(ac, this.family, this.area, this.typeObs.getValue());
         await scenarioStream.subscribe({next:(chunk: any) => {
-          console.log(chunk);
           // Append each chunk as it arrives.
           this.messageObs.next(this.messageObs.value + chunk);
         },

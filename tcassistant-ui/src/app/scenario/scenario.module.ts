@@ -9,6 +9,7 @@ import { ScenarioSidebarComponent } from './scenario-sidebar/scenario-sidebar.co
 import { ScenarioDetailsComponent } from './scenario-details/scenario-details.component';
 import { HttpClientModule } from '@angular/common/http';
 import { MarkdownModule } from 'ngx-markdown';
+import { MessageContentComponent } from './message-content/message-content.component';
 
 
 @NgModule({
@@ -16,7 +17,8 @@ import { MarkdownModule } from 'ngx-markdown';
     ScenarioInputComponent,
     ScenarioOutputComponent,
     ScenarioSidebarComponent,
-    ScenarioDetailsComponent
+    ScenarioDetailsComponent,
+    MessageContentComponent
   ],
   imports: [
     CommonModule,

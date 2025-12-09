@@ -9,6 +9,7 @@ class SourceDBManagement:
             self.add_source('MC-Documentation',"MCDoc",'help')
             self.add_source('BDD-Feature-Files',"BDDScenarios","bddscenarios")
             self.add_source('Area-Overview',"AreaOverview","areaoverview")
+            self.add_source('BDD-Overview',"BDDOverview","bddoverview")
 
     def add_source(self, source_type: str,db_name:str,table_name:str) -> int:
         if " " in source_type:

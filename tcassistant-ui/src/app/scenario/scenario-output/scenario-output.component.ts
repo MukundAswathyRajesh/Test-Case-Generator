@@ -28,12 +28,7 @@ constructor(private scenarioService: ScenarioService,private markdownService: Ma
 ngOnInit(): void {
   // Subscribe to the text observable.
   this.chatSubscription = this.scenarioService.text$.subscribe(updatedText => {  
-    let parsedText=this.markdownService.parse(updatedText);
-    if(typeof parsedText=="string")
-      this.htmlText = parsedText
-    else
-      parsedText.then(value=>this.htmlText=value);
-
+    this.htmlText = updatedText
   }
    );
    this.progressSubscrption = this.scenarioService.progress$.subscribe((progress) => {
