@@ -19,6 +19,21 @@ export class ScenarioSidebarComponent {
   sources$:Observable<any>;
   selectedType: string = 'api';
   isDisabled=true;
+   formData: any = {
+    feature_name: '',
+    feature_type: '',
+    feature_description: '',
+    user_type: '',
+    platform: '',
+    device_state: '',
+    deployment_type: '',
+    scenario: '',
+    additional_context: '',
+    jira_url: '',
+    updates: '',
+    test_data: '',
+    output_mode: 'ADO'
+  };
   constructor(private scenarioService: ScenarioService,private sourceService:SourceService) { 
     
     this.areas$=this.sourceService.fetchAreas();
