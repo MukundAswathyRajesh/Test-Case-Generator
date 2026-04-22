@@ -3,5 +3,6 @@ export enum MessageType {
     TestCase,
     UserMessage,
     Error,
-    Other
+    Other,
+    BotMessage
   }

@@ -19,5 +19,13 @@ export const TC_TYPES = {
       description: 'Test cases for API endpoints.',
 	  value:'api',
 	  welcomeText:'Hello! I\'m MC API Scenario Assistant. Please provide your API specifications to generate test scenarios.'
-    }
+    },
+
+    generator: {
+    icon: 'fas fa-gears',
+    name: 'Test Case Generator',
+    description: 'Generate complete test cases from requirements or prompts.',
+    value: 'generator',
+    welcomeText: "Hello! I'm SOTI MobiControl Test Case Generator. I would require a few details from you which will help me and my agents assist you better."
+  }
   };

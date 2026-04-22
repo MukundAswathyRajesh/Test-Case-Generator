@@ -46,3 +46,4 @@ tcassistant-api/DB/
 tcassistant-api/.venv/
 tcassistant-api/vectorstore/
 tcassistant-api/vectorstoreScripts/Databases/
+tcassistant-api/Databases

@@ -4,6 +4,9 @@ import { ScenarioService } from 'src/app/core/scenario.service';
 import { SourceService } from 'src/app/core/source.service';
 import { StorageService } from 'src/app/core/storage.service';
 import {TC_TYPES} from 'src/app/shared/constants';
+import { GeneratorService } from 'src/app/core/generator.service';
+import { ChatMessage} from 'src/app/models/chatmessage-model';
+import { MessageType } from 'src/app/models/messagetype-enum';
 
 @Component({
   selector: 'app-scenario-sidebar',
@@ -17,9 +20,35 @@ export class ScenarioSidebarComponent {
   areas$ :Observable<any>;
   platforms$:Observable<any>;
   sources$:Observable<any>;
-  selectedType: string = 'api';
+  selectedType: string = 'generator';
   isDisabled=true;
-  constructor(private scenarioService: ScenarioService,private sourceService:SourceService) { 
+  formData: any = {
+  feature_name: '',
+  feature_type: '',
+  feature_description: '',
+
+  user_type: '',
+  platform: '',
+  device_state: '',
+  deployment_type: '',
+
+  scenario: '',
+  additional_context: '',
+
+  jira: {
+    ticket_url: '',
+    updates: ''
+  },
+
+  test_data: '',
+  output_mode: '',
+
+  metadata: {
+    source: 'ui',
+    timestamp: ''
+  }
+};
+  constructor(private scenarioService: ScenarioService,private sourceService:SourceService,private generatorService: GeneratorService) { 
     
     this.areas$=this.sourceService.fetchAreas();
     this.platforms$=this.sourceService.fetchPlatforms();
@@ -50,6 +79,52 @@ export class ScenarioSidebarComponent {
   get values() {
     return Object.values(this.tcTypes);
   }
+  
+
+  generateTestCases(): void {
+  const payload = {
+    ...this.formData,
+    metadata: {
+      ...this.formData.metadata,
+      source: 'ui',
+      timestamp: new Date().toISOString()
+    }
+  };
+
+  console.log('Sending payload to backend:', payload);
+
+  this.scenarioService.setType('generator');
+  this.scenarioService.setProgress(true);
+
+  this.generatorService.sendGeneratorInput(payload).subscribe({
+    next: (response) => {
+      const generatedText =
+        response?.generated_text ||
+        response?.message ||
+        'No test cases were generated.';
+
+      this.scenarioService.addMessage(
+        new ChatMessage(generatedText, MessageType.ScenarioList)
+      );
+      this.scenarioService.setProgress(false);
+    },
+    error: (error) => {
+      const errorMessage =
+        error?.error?.message ||
+        'Failed to send input to backend';
+
+      this.scenarioService.addMessage(
+        new ChatMessage(errorMessage, MessageType.Error)
+      );
+      this.scenarioService.setProgress(false);
+    }
+  });
+}
+  isFormValid(): boolean {
+  return Object.values(this.formData).some(value => {
+    return value && value.toString().trim() !== '';
+  });
+}
   getSavedScenarios(): void {
     // TODO: Fetch saved scenarios from StorageService and update the view.
   }

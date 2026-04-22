@@ -3,6 +3,7 @@ import { BehaviorSubject, Observable, of, tap } from 'rxjs';
 import { LlmService } from './llm.service'; // Adjust the path as necessary
 import { ChatMessage } from '../models/chatmessage-model';
 import { MessageType } from '../models/messagetype-enum';
+import { TC_TYPES } from 'src/app/shared/constants';
 // import { ScenarioOutputComponent } from '../scenario/scenario-output/scenario-output.component';
 
 @Injectable({
@@ -78,6 +79,14 @@ async requestScenarioGeneration(
     this.progressObs.next(false);
     this.llmService.abortGeneration();
   }
+
+  addMessage(message: ChatMessage): void {
+  this.messages.push(message);
+}
+
+setProgress(value: boolean): void {
+  this.progressObs.next(value);
+}
 
   mergeScenarios(existingScenarios: any[], additionalScenarios: any[]): any[] {
     // TODO: Merge new scenarios with existing ones, removing duplicates if necessary.

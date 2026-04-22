@@ -124,3 +124,118 @@
     outline: none;
     box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.4);
   }
+
+
+  .generator-form {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Section title */
+.form-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 12px;
+}
+
+/* Each field container */
+.form-group {
+  margin-bottom: 14px;
+}
+
+/* Inputs & textarea styling */
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.2s ease-in-out;
+  background-color: #fff;
+}
+
+/* Textarea specific */
+.form-group textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+/* Focus state */
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #6366f1;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
+}
+
+/* Optional placeholder styling */
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #9ca3af;
+}
+
+/* Slight hover effect */
+.form-group input:hover,
+.form-group textarea:hover,
+.form-group select:hover {
+  border-color: #9ca3af;
+}
+
+/* Compact spacing for dropdown inside generator */
+.generator-form select {
+  cursor: pointer;
+}
+
+/* Better scroll handling inside sidebar */
+.generator-form {
+  overflow-y: auto;
+  max-height: 500px;
+}
+
+/* Optional: smoother scroll */
+.generator-form::-webkit-scrollbar {
+  width: 6px;
+}
+
+.generator-form::-webkit-scrollbar-thumb {
+  background: #c7d2fe;
+  border-radius: 6px;
+}
+.generator-action {
+  margin-top: 18px;
+  padding-top: 8px;
+}
+
+.generate-btn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+/* Disabled state (grey) */
+.generate-btn.disabled {
+  background-color: #d1d5db; /* light grey */
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+/* Enabled state (blue) */
+.generate-btn.enabled {
+  background-color: #4f46e5;
+  color: white;
+  cursor: pointer;
+}
+
+.generate-btn.enabled:hover {
+  background-color: #4338ca;
+}

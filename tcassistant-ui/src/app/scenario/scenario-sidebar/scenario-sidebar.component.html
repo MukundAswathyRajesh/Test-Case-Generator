@@ -2,11 +2,14 @@
   <div class="card">
 
     <h2 class="text-xl font-semibold mb-4 text-gray-800">Test Case Types</h2>
-    <div class="tcType-list">
-      <!-- Planner Agent -->
 
-      <div *ngFor="let tcType of values" class="tcType-card" (click)="selectType(tcType.value)"
-        [class.selected]="selectedType === tcType.value">
+    <div class="tcType-list">
+      <div
+        *ngFor="let tcType of values"
+        class="tcType-card"
+        (click)="selectType(tcType.value)"
+        [class.selected]="selectedType === tcType.value"
+      >
         <div class="tcType-icon">
           <i class="{{ tcType.icon }}"></i>
         </div>
@@ -15,30 +18,130 @@
           <p>{{ tcType.description }}</p>
         </div>
       </div>
+    </div>
 
-    </div>
-    <div class="dropdown">
-      <label for="Area">Area</label>
-      <select id="area" (change)="setArea($event)">
-        <option *ngFor="let area of areas$ | async" value="{{area}}">{{area}}</option>
-      </select>
-    </div>
-    <div class="dropdown">
-      <label for="family">Family</label>
-      <select id="family" (change)="setFamily($event)">
-        <option *ngFor="let family of platforms$ | async" value="{{family}}">{{family}}</option>
-      </select>
-    </div>
+    <!-- Show only when selected type is NOT generator -->
+    <div *ngIf="selectedType !== 'generator'">
+      <div class="dropdown">
+        <label for="area">Area</label>
+        <select id="area" (change)="setArea($event)">
+          <option *ngFor="let area of areas$ | async" [value]="area">{{ area }}</option>
+        </select>
+      </div>
+
+      <div class="dropdown">
+        <label for="family">Family</label>
+        <select id="family" (change)="setFamily($event)">
+          <option *ngFor="let family of platforms$ | async" [value]="family">{{ family }}</option>
+        </select>
+      </div>
+
       <div class="checkbox-list disabled-section">
-        <label for="family">Sources</label>
+        <label>Sources</label>
 
         <div *ngFor="let source of sources$ | async">
           <label>
-            <input type="checkbox" [value]="source" (change)="toggleCheckbox(source, $event)"
-              [checked]="selectedCheckboxes.includes(source)" />
+            <input
+              type="checkbox"
+              [value]="source"
+              (change)="toggleCheckbox(source, $event)"
+              [checked]="selectedCheckboxes.includes(source)"
+            />
             {{ source }}
           </label>
         </div>
       </div>
+    </div>
+
+    <!-- Show only for Test Case Generator -->
+    <div *ngIf="selectedType === 'generator'" class="generator-form">
+      <h3 class="form-title"> Fill Inputs</h3>
+
+      <div class="form-group">
+        <label for="feature_name">Feature Name</label>
+        <input id="feature_name" type="text" [(ngModel)]="formData.feature_name" />
+      </div>
+
+      <div class="form-group">
+        <label for="feature_type">Feature Type</label>
+        <input id="feature_type" type="text" [(ngModel)]="formData.feature_type" />
+      </div>
+
+      <div class="form-group">
+        <label for="feature_description">Feature Description</label>
+        <textarea id="feature_description" [(ngModel)]="formData.feature_description"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="user_type">User Type</label>
+        <select id="user_type" [(ngModel)]="formData.user_type">
+          <option value="">Select User Type</option>
+          <option value="Admin">Admin</option>
+          <option value="IT Admin">IT Admin</option>
+          <option value="End User">End User</option>
+          <option value="System">System</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="platform">Platform</label>
+        <input id="platform" type="text" [(ngModel)]="formData.platform" />
+      </div>
+
+      <div class="form-group">
+        <label for="device_state">Device State</label>
+        <input id="device_state" type="text" [(ngModel)]="formData.device_state" />
+      </div>
+
+      <div class="form-group">
+        <label for="deployment_type">Deployment Type</label>
+        <input id="deployment_type" type="text" [(ngModel)]="formData.deployment_type" />
+      </div>
+
+      <div class="form-group">
+        <label for="scenario">Scenario</label>
+        <input id="scenario" type="text" [(ngModel)]="formData.scenario" />
+      </div>
+
+      <div class="form-group">
+        <label for="additional_context">Additional Context</label>
+        <textarea id="additional_context" [(ngModel)]="formData.additional_context"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="jira_url">Jira Ticket URL</label>
+        <input id="jira_url" type="text" [(ngModel)]="formData.jira.ticket_url" />
+      </div>
+
+      <div class="form-group">
+        <label for="updates">Updates</label>
+        <textarea id="updates" [(ngModel)]="formData.jira.updates"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="test_data">Test Data</label>
+        <textarea id="test_data" [(ngModel)]="formData.test_data"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="output_mode">Output Mode</label>
+        <select id="output_mode" [(ngModel)]="formData.output_mode">
+          <option value="ADO">ADO</option>
+          <option value="CSV">CSV</option>
+        </select>
+        <div class="generator-action">
+        <button
+  type="button"
+  class="generate-btn"
+  [disabled]="!isFormValid()"
+  [ngClass]="{ 'enabled': isFormValid(), 'disabled': !isFormValid() }"
+  (click)="generateTestCases()"
+>
+  Generate
+</button>
+      </div>
+      </div>
+    </div>
+
   </div>
 </div>
